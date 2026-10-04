@@ -1,0 +1,28 @@
+\section{Software architecture and system structure}
+
+The application was developed using a modular, layered architecture, which improves code transparency and future extensibility. The source code of the project is located in the \texttt{src} directory, organized by responsibility (Separation of Concerns) into the following main layers and components.
+
+\textbf{Note:} For readability, the UML diagrams focus on the essential components and do not necessarily include every element of the entire system.
+\subsection{Entry points and control}
+The files responsible for application startup and lifecycle management are:
+\begin{itemize}
+    \item \texttt{main.py}: The program entry point. Its responsibility is to start the application and initialize the \texttt{MenuManager}.
+    \item \texttt{menu\_manager.py}: The central state manager of the application. It initializes the app and forwards incoming events (keyboard, mouse) to the appropriate controller.
+    \item \texttt{home\_page\_screen.py}: The class responsible for rendering the start screen and handling its interactions. It allows creating new projects, loading existing ones, and quickly accessing recent projects.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{impl/app_architecture/entry_points_uml.png}
+    \caption{UML class diagram of the program control flow}
+    \label{fig:entry-points-uml}
+\end{figure}
+
+\input{impl/app_architecture/core.tex}
+\input{impl/app_architecture/shared.tex}
+\input{impl/app_architecture/setup_module.tex}
+\input{impl/app_architecture/construction_module.tex}
+\input{impl/app_architecture/train_placement_module.tex}
+\input{impl/app_architecture/simulation_module.tex}
+\input{impl/app_architecture/timetable_module.tex}
+\input{impl/app_architecture/assets_folder.tex}

@@ -1,0 +1,112 @@
+\subsection{Core layer}
+
+The \texttt{core} layer forms the backbone of the application; this module encapsulates business logic, domain models, configuration files, and basic infrastructure services. Its task is to preserve the internal consistency of the system independently of the current implementation of the user interface (UI).
+
+\subsubsection{Config module}
+The configuration module is responsible for the centralized storage of the application’s global parameters, constants, and resource references.
+
+\begin{description}
+    \item[\texttt{color.py}:] Defines the color palette and ensures consistent visual appearance throughout the application.
+    \item[\texttt{keyboard\_shortcuts.py}:] Abstracts keyboard controls; here, shortcuts for mode switching and actions are defined.
+    \item[\texttt{paths.py}:] Helper class for resource management that dynamically handles relative and absolute paths to icons and data files.
+    \item[\texttt{config.py}:] The application’s central configuration class. It contains simulation and display parameters (for example, grid size, speed limits, physical constants). The file content is shown in the code snippet in \ref{lst:config_class}.
+\end{description}
+
+\begin{lstlisting}[language=Python, caption={Detail of the Config class defining the simulation’s configurable parameters}, label={lst:config_class}, inputencoding=utf8, extendedchars=true]
+class Config:
+    MAPS_FOLDER = "maps"
+    GRID_SIZE = 40          # Pixel
+    BUTTON_SIZE = 50
+    STATION_RECT_WIDTH = 6
+    STATION_RECT_HEIGHT = 1
+    FPS = 20
+    
+    MIN_TRACK_SPEED = 10
+    MAX_TRACK_SPEED = 200
+    TRACK_SPEED_INCREMENT = 10
+    
+    SHORT_SECTION_LENGTH = 50
+    LONG_SECTION_LENGTH = 250
+    
+    TRAIN_CAR_LENGTH = 25
+    TRAIN_CAR_GAP = 5
+    MAX_TRAIN_CAR_COUNT = 16
+    MIN_TRAIN_STOP_TIME = 30  # s
+    TRAIN_SAFETY_BUFFER = 0   # m
+\end{lstlisting}
+
+\subsubsection{Graphics module}
+\begin{itemize}
+    \item \textbf{\texttt{icon\_loader.py}:} Responsible for loading and caching resources (sprites, textures).
+    \item \textbf{\texttt{camera.py}:} The class that transforms the user view (translation, zoom in/out). It enables conversion between the virtual space coordinate system and screen coordinates.
+    \item \textbf{\texttt{graphics\_context.py}:} A \textit{Context Object} that groups the dependencies required for drawing (for example, the Pygame surface and camera object) and passes them to the drawing entities.
+\end{itemize}
+
+\subsubsection{Models package}
+The \texttt{models} package contains all domain entities of the system, organized into logically separated subpackages.
+
+\paragraph{Geometry (Geometry and spatial information)}
+The classes responsible for spatial representation and graph-based coordinates.
+\begin{itemize}
+    \item \textbf{\texttt{node.py}:} A class representing discrete grid points. It functions as a graph node, storing coordinates and elevation level (for example, for tunnel handling).
+    \item \textbf{\texttt{position.py}:} Represents a point in continuous (Euclidean) space with floating-point coordinates. While \texttt{Node} represents graph nodes, \texttt{Position} describes fine cursor movement and screen points.
+    \item \textbf{\texttt{edge.py}:} An abstraction of graph edges, defining a connection between two \texttt{Node} instances.
+    \item \textbf{\texttt{direction.py}:} Helper class for managing vector directions. It plays a key role in determining possible travel directions during graph traversal.
+    \item \textbf{\texttt{pose.py}:} A combination of \textit{Position} and \textit{Direction} (position and orientation). It is essential for describing the state of signals and trains, where both spatial placement and direction matter.\cite{pose_stackexchange_definition}
+\end{itemize}
+
+\begin{lstlisting}[language=Python, caption={The \texttt{get\_connecting\_poses} method of the Pose class, returning the positions representing track geometry sections traversable by trains}, label={lst:pose_get_connecting_poses}, inputencoding=utf8, extendedchars=true]
+    def get_connecting_poses(self, other_level: bool = False) -> list['Pose']:
+        neighbors = []
+        for dir in self.direction.get_valid_turns():
+            nx = self.node.x + dir.x
+            ny = self.node.y + dir.y
+            new_state = Pose(Node(nx, ny, self.node.level), dir)
+
+            neighbors.append(new_state)
+            if other_level:
+                neighbors.append(new_state.toggle_level())
+        return neighbors
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{impl/app_architecture/core_geometry_uml.png}
+    \caption{Core geometry UML class diagram}
+    \label{fig:core-geometry-uml}
+\end{figure}
+
+\paragraph{Railway (railway logic)}
+The layer that connects the various railway entities and their algorithms.
+\begin{itemize}
+    \item \textbf{\texttt{railway\_system.py}:} A class implementing the \textbf{Facade} design pattern. This is the single entry point for the outside world to the railway subsystem; it groups and coordinates the operation of stations, trains, signals, and interlocking.
+    \item \textbf{\texttt{graph\_adapter.py}:} A class following the \textbf{Adapter} pattern, isolating the \textit{NetworkX} library from the rest of the system. This ensures that if the graph implementation changes, only this class has to be modified.
+    \item \textbf{\texttt{graph\_service.py}:} A service providing high-level graph operations and search algorithms on the graph (for example, section search, platform validation).
+    \item \textbf{\texttt{signalling\_service.py}:} Implements the interlocking logic. Its task is to dynamically update signal aspects (clear/stop) and check track occupancy.
+    \item \textbf{\texttt{path\_finder.py}:} The class implementing route finding outside the graph. It uses the \texttt{A*} algorithm to determine the shortest track section between two points.
+\end{itemize}
+
+\paragraph{Repositories (data stores)}
+The application of the \textbf{Repository} design pattern for managing entity lifecycle. These classes are responsible for storing, querying, and modifying objects (trains, stations, timetables) in memory.
+\begin{itemize}
+    \item \texttt{station\_repository.py}
+    \item \texttt{signal\_repository.py}
+    \item \texttt{train\_repository.py}
+    \item \texttt{timetable\_repository.py}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{impl/app_architecture/core_railway_uml.png}
+    \caption{Core railway UML class diagram}
+    \label{fig:core-railway-uml}
+\end{figure}
+
+\paragraph{Domain entities}
+The fundamental building blocks of the system:
+\begin{itemize}
+    \item \textbf{\texttt{rail.py}:} The physical track model, extending the \texttt{Edge} class with properties such as speed limit and track length.
+    \item \textbf{\texttt{signal.py}:} The railway signaling model. It stores the position (\texttt{Pose}), the next signal reference, and the covered route.
+    \item \textbf{\texttt{train.py}:} The train model. The class handles the vehicle’s physical parameters (speed, acceleration, braking), tracks the timetable, and interacts with the track.
+    \item \textbf{\texttt{timetable.py} and \texttt{schedule.py}:} \texttt{Timetable} represents the static route plan (stop order and time differences), while \texttt{Schedule} represents a specific trip tied to a time point, which the simulation uses to start the train.
+\end{itemize}

@@ -1,0 +1,103 @@
+\chapter{Developer documentation}
+\label{ch:impl}
+
+\include{impl/decisions.tex}
+
+\section{Applied technologies and development environment}
+\label{sec:technologies}
+The project implementation was created in the \textbf{Python} \cite{python_documentation} programming language. Python's high-level abstraction capabilities, together with the wide range of available libraries and tools, enabled rapid prototype development and efficient implementation of complex functionality.
+
+\subsection{Used libraries}
+\label{sec:used_libraries}
+During development, several external libraries were integrated, each serving specific tasks in different layers of the system:
+
+\begin{description}
+    \item[Pygame:] \cite{pygame_documentation} The library responsible for visualizing the simulation space and rendering the graphical user interface. This module accounts for roughly 80% of the application’s graphical interface. Pygame is a framework designed for developing multimedia applications and games, responsible for rendering 2D graphics (sprites), managing the frame refresh cycle, and processing user interactions (keyboard and mouse events) in real time.
+
+    \item[NetworkX:] \cite{networkx_documentation} A library for representing and managing the railway network topology. NetworkX is a specialized tool for analyzing complex networks and graphs, providing a graph-based data structure (nodes and edges). Its use significantly simplified the implementation of the network topology and the handling of relationships between connected elements.
+
+    \item[PyQt6:] \cite{qt_documentation} While the simulation display is based on Pygame, the timetable editor was implemented using the PyQt6 framework. The Python implementation of the Qt library provides professional, event-driven GUI components (buttons, tables, dropdown menus) that deliver a more ergonomic user experience for administrative operations.
+    \item[Tkinter:] The standard graphical toolkit of the Python library. In this application it is used only for modal dialog boxes (e.g., error messages, warnings, confirmation dialogs) via the \texttt{messagebox} module. It was chosen because it provides native system integration without requiring additional external dependencies.
+\end{description}
+
+
+\subsection{Data storage and persistence}
+\label{sec:data_storage}
+Project state is saved and loaded in \textbf{JSON} (JavaScript Object Notation) format. The choice of JSON was motivated by several factors: it is easily readable by humans, its text representation simplifies version control, and it provides a structured data model for serializing complex objects.
+
+The saved JSON structure contains the following main components:
+
+\begin{description}
+    \item[graph:] The topological representation of the railway track network in NetworkX graph format, including track connections and spatial positions.
+    \item[station\_repository:] A collection of station data and the associated platforms.
+    \item[signal\_repository:] The spatial placement and control properties of signals.
+    \item[timetable\_repository:] The definition of timetable routes and schedules.
+    \item[train\_repository:] The initial positions of vehicles and their parameterized properties.
+\end{description}
+Shortened example JSON:
+\begin{lstlisting}[caption={Saved JSON structure (abridged)}, label={lst:save_json_short}, inputencoding=utf8, extendedchars=true]
+{
+  "graph": {
+    "nodes": [
+      { "id": { "x": -12, "y": -6, "level": 0 }, "station": 1 },
+      { "id": { "x": -11, "y": -6, "level": 0 } }
+    ],
+    "edges": [
+      {
+        "source": { "x": -12, "y": -6, "level": 0 },
+        "target": { "x": -11, "y": -6, "level": 0 },
+        "length": 50,
+        "speed": 120
+      }
+    ]
+  },
+  "station_repository": {
+    "stations": [
+      {
+        "id": 1,
+        "name": "Nadorkert",
+        "platforms": [[ { "a": {"x": -12, "y": -6, "level": 0}, "b": {"x": -11, "y": -6, "level": 0} } ]]
+      }
+    ]
+  },
+  "signal_repository": [
+    { "node": { "x": -12, "y": -6, "level": 0 }, "direction": { "x": 1, "y": 0 } }
+  ],
+  "timetable_repository": [
+    { "code": "S50", "first_train": 286, "last_train": 1366, "frequency": 60, "stops": [ { "id": 1 } ] }
+  ],
+  "train_repository": {
+    "trains": [
+      {
+        "id": 1,
+        "path": [ { "a": {"x": -12, "y": -6, "level": 0}, "b": {"x": -11, "y": -6, "level": 0} } ],
+        "config": { "car_count": 6 }
+      }
+    ]
+  }
+}
+\end{lstlisting}
+
+\section{Starting the application}
+\label{sec:app_startup}
+The application entry point is the \texttt{src/main.py} module, which supports two startup modes:
+
+\begin{description}
+    \item[Startup without parameters:] By default, the program starts with an empty workspace, which allows the user to create a new project or open an existing project file through the graphical interface.
+    
+    \begin{lstlisting}[language=bash, caption={Starting the application without parameters}]
+python src/main.py
+    \end{lstlisting}
+    
+    \item[Startup with a project file:] This enables automatic loading of a project file passed as a command-line argument. The first positional parameter expects the path to the JSON-format project file to be opened.
+    
+    \begin{lstlisting}[language=bash, caption={Starting the application with a project file loaded}]
+python src/main.py maps/30a.json
+    \end{lstlisting}
+\end{description}
+
+This approach supports a flexible workflow: it allows interactive editing of new projects as well as quick loading of previously saved configurations for development or testing purposes.
+
+\include{impl/app_architecture/app_architecture.tex}
+
+\include{impl/testing.tex}

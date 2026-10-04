@@ -1,0 +1,80 @@
+\section{Technology decisions and analysis of alternatives}
+The following section presents the alternatives considered and the reasoning behind the chosen solution.
+
+\subsection{Programming language: Python vs. C++ / C\#}
+The most common alternatives in similar 2D simulation projects are C++ or C\# (within the Unity environment).
+
+\begin{itemize}
+    \item \textbf{C++ / C\# alternatives:}
+    Their advantages are high runtime performance and strict typing, which are essential for computationally intensive 3D graphics.
+    Their drawback, however, is the longer development time (boilerplate code).
+    
+    \item \textbf{Advantages of the chosen Python solution:}
+    In this project, because the visualization is 2D, the critical factor was not raw graphics performance but \textit{development speed} and the flexible handling of \textit{data structures}.
+    Python’s dynamic typing and compact syntax made it possible to implement the complex logic (train movement, signal state) quickly.
+\end{itemize}
+
+\subsection{Simulation environment: Pygame vs. game engines (Unity/Unreal)}
+Two main approaches exist for implementing the graphics display and the simulation loop (game loop): using a complete game engine (for example, Unity) or using a framework.
+
+\begin{itemize}
+    \item \textbf{Game engines (Unity, Godot):}
+    These tools provide packaged solutions for physics and rendering.
+    Although they can produce impressive results, they introduce excessive complexity (overhead) for this project.
+    In a Unity project, the developer must adapt to the engine logic, which makes it harder to implement custom graph-based movement logic.
+    
+    \item \textbf{Advantages of the chosen Pygame solution:}
+    Pygame is not a game engine, but a library that gives direct access to the drawing surface (canvas) and the event loop.
+    This “code-first” approach is ideal for the thesis, because:
+    \begin{enumerate}
+        \item It provides full control over the simulation loop (no hidden engine logic).
+        \item Rendering can be tightly integrated with the Python data models (no need to convert data into C\# objects).
+        \item It is lightweight and highly portable.
+    \end{enumerate}
+\end{itemize}
+
+It is important to note that the biggest disadvantage of the Python stack – and specifically of Pygame – is frontend performance.
+Software rendering in Pygame is not competitive with GPU-accelerated engines.
+The choice was still made for this simulation because here the goal is not pixel-perfect rendering, large resolutions, or high FPS (frames per second), but handling logical complexity.
+The core of the system is simulating signal control, dynamic route finding, and communication between trains and the track layout; in this context, raw graphics performance is a secondary factor.
+
+\subsection{Graph handling and algorithms: NetworkX}
+I chose the \textbf{NetworkX} library for modeling the railway network and track elements.
+During the simulation, the program must call various graph algorithms many times to evaluate the state of the track layout.
+The use of NetworkX was justified by the fact that the library provides many additional features and optimized functions (for example, \texttt{EdgeView}, \texttt{neighbors}, \texttt{degree}, etc.), which significantly simplify development and eliminate the need to write custom, potentially slower graph-handling algorithms.
+
+\subsection{Challenges of the user interface: justification for the hybrid architecture}
+One critical point in the development was the design of the timetable editor module.
+This is where the limitations of Pygame as a graphics library became evident, and a hybrid solution became necessary.
+
+\textbf{The problem: limitations of Pygame in UI terms}
+
+Pygame is a so-called \textit{framebuffer-based} renderer.
+Each frame is redrawn pixel by pixel and it does not include built-in high-level UI components.
+
+\begin{itemize}
+    \item Displaying a timetable in tabular form (rows, columns, scrolling, editable cells) in Pygame is extremely resource-intensive.
+    \item Unlike the map, signals, and trains, timetable display requires standard UI elements such as tables, dropdown menus, and text input fields.
+    \item There are no native solutions for these components built into Pygame.
+    \item Developing these components from scratch would have taken an unreasonably long time away from the railway simulation project, and the result would have been less ergonomic and less aesthetically pleasing than standard solutions.
+\end{itemize}
+
+\textbf{The solution: integration of PyQt6}
+
+To bridge these shortcomings, I chose the \textbf{PyQt6} framework for the timetable management module.
+PyQt6 (the Python port of the Qt framework) provides an industrial-standard, professional interface for timetables.
+
+\begin{itemize}
+    \item \textbf{Table management:}
+    The \texttt{QTableWidget} component immediately provides cell editing, scrolling, and dropdown menus, which would have taken weeks to implement in Pygame.
+    
+    \item \textbf{Ergonomics:}
+    The user encounters familiar operating-system-level controls, which increases software usability.
+    
+    \item \textbf{Separation of concerns:}
+    This decision resulted in a cleaner architecture.
+    The \textit{visualization} (map, trains) is the responsibility of Pygame, while \textit{administration} (data entry, configuration) belongs to PyQt.
+    This is a practical application of the “use the right tool for the right task” principle.
+\end{itemize}
+
+In summary, the combination of Python, Pygame, NetworkX, and PyQt6 creates a technology stack that combines rapid development, handling of complex algorithms, full control over the simulation, and a professional data management interface.

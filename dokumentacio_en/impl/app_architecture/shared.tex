@@ -1,0 +1,179 @@
+\subsection{Shared layer}
+\label{subsec:shared-layer}
+
+The main purpose of the \texttt{shared} layer is to ensure code reuse across different modules. This layer contains the basic UI classes, controller logic, and libraries that implement drawing and other helper functions.
+
+\subsubsection{UI models and base classes}
+\label{subsubsec:ui-models}
+
+The \texttt{ui/models} directory defines all user interface (UI) components and their abstract base classes.
+
+\begin{description}
+    \item[\texttt{ui\_component.py}] 
+    The abstract base class for all UI components (\textit{Abstract Base Class}). This class defines the basic behavior and interface of the components.
+    
+    \begin{lstlisting}[language=Python, caption={The UIComponent abstract class}, label={lst:ui_component}, inputencoding=utf8, extendedchars=true]
+from core.models.geometry.position import Position
+from core.models.event import Event
+from abc import ABC, abstractmethod
+
+class UIComponent(ABC):
+    def dispatch_event(self, event: Event) -> bool:
+        if hasattr(self, 'handled_events') and event.type not in self.handled_events:
+            return False
+        
+        return self.handle_event(event)
+    
+    def handle_event(self, event: Event) -> bool:
+        """Process an event that has already been filtered by type. Return True if consumed."""
+        return False
+
+    @abstractmethod
+    def render(self, screen_pos: Position) -> None:
+        """Render the UI component."""
+        pass
+    
+    @abstractmethod
+    def contains(self, screen_pos: Position) -> bool:
+        """Check if a position is within the component's area."""
+        return False
+    
+    def tick(self) -> None:
+        """Advance the component's state by one tick."""
+        pass
+    \end{lstlisting}
+
+    \item[\texttt{rectangle\_ui\_component.py}] 
+    Implements rectangular UI elements. During initialization, it stores the bounding rectangle in the class state and implements the \texttt{contains} function for geometric checking.
+
+    \item[\texttt{full\_screen\_ui\_component.py}] 
+    A UI component that occupies the full screen. Its \texttt{contains} method always returns \texttt{True}, ensuring that every event is detected on the screen.
+
+    \item[\texttt{shortcut\_ui\_component.py}] 
+    A component for handling keyboard shortcuts. In the constructor, it monitors a given key combination and invokes the assigned callback function when pressed.
+
+    \item[\texttt{clickable\_ui\_component.py}] 
+    A class for clickable UI components. It filters out drag events and, on a valid click, invokes the \texttt{on\_click} method. Derived classes therefore only need to implement the \texttt{on\_click} logic.
+
+    \item[\texttt{button\_component.py}] 
+    A composite component that combines the functionality of the \texttt{shortcut} and \texttt{clickable} classes.
+
+    \item[\texttt{panel.py}] 
+    A subclass of the \texttt{rectangle} and \texttt{clickable} classes. By default, it defines a panel in the lower center of the screen. Constructor parameters allow customizing position and size, and it provides helper functions for font handling. The \texttt{render} method is responsible for drawing the background and frame, so derived classes can focus only on content rendering.
+
+    \item[\texttt{ui\_controller.py}] 
+    The central collector and manager of UI components. 
+    \begin{itemize}
+        \item \textbf{Event handling:} Forwards events in the defined order of components. If a component handles the event, forwarding stops (chain of responsibility pattern).
+        \item \textbf{Cursor handling:} Detects which component the cursor is over. It does not forward cursor positions to occluded components, so those do not draw unnecessary previews.
+        \item \textbf{Rendering:} Calls the \texttt{render} and \texttt{tick} methods of all registered components.
+    \end{itemize}
+    \begin{lstlisting}[language=Python, caption={The UIController class}, label={lst:ui_controller}, inputencoding=utf8, extendedchars=true]
+from shared.ui.models.ui_component import UIComponent
+from core.models.event import Event
+
+class UIController(UIComponent):
+    elements: tuple[UIComponent]
+    
+    def dispatch_event(self, event: Event):
+        for element in self.elements:
+            if element.dispatch_event(event):
+                return True
+            
+        return False
+    
+    def render(self, screen_pos):
+        elements_above_cursor = []
+        if screen_pos is not None:
+            for element in self.elements:
+                elements_above_cursor.append(element)
+                if element.contains(screen_pos):
+                    break
+
+        for element in reversed(self.elements):
+            if element in elements_above_cursor:
+                element.render(screen_pos)
+            else:
+                element.render(None)
+                
+    def tick(self):
+        for element in self.elements:
+            element.tick()
+            
+    def contains(self, screen_pos):
+        return any(element.contains(screen_pos) for element in self.elements)
+    \end{lstlisting}
+
+\end{description}
+
+The inheritance and relationship structure between the UI models is illustrated in Figure \ref{fig:ui-models-uml}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{impl/app_architecture/ui_models_uml.png}
+    \caption{UML class diagram of UI components}
+    \label{fig:ui-models-uml}
+\end{figure}
+
+\subsubsection{Models}
+\label{subsubsec:models}
+\begin{description}
+    \item[app\_state.py] The class representing the application state. It stores the current project, the save state, and the application phase (for example, \textit{Setup}, \textit{Simulation}).
+\end{description}
+
+\subsubsection{Controllers}
+\label{subsubsec:controllers}
+
+The \texttt{controllers} directory contains the application’s logical controllers.
+
+\begin{description}
+    \item[\texttt{app\_controller.py}] 
+    The entry point to the project view. Its responsibilities include:
+    \begin{itemize}
+        \item Initializing or loading the project.
+        \item Converting incoming raw events into the internal event types defined in \texttt{event.py}.
+        \item Visual handling of errors.
+        \item Forwarding events to the UI components.
+    \end{itemize}
+
+    \item[\texttt{app\_phase\_strategy.py}] 
+    A strategy class that manages the state of the project’s different phases (for example, \textit{Setup}, \textit{Simulation}) and forwards them to the appropriate modules.
+
+    \item[\texttt{camera\_controller.py}] 
+    The class responsible for view transformation. It manages the camera position (pan) and zoom level and processes user input related to control.
+\end{description}
+
+\subsubsection{Shared UI components}
+\label{subsubsec:shared-components}
+
+The \texttt{components} directory contains general elements used by multiple project modules:
+
+\begin{itemize}
+    \item \textbf{alert\_component.py}: A component for displaying general warning messages and modal windows.
+    \item \textbf{input\_component.py}: A general text input field.
+    \item \textbf{zoom\_button.py}: A button responsible for resetting the view to its default state and displaying the current zoom level.
+\end{itemize}
+
+\subsubsection{Helper functions and services}
+\label{subsubsec:utils-services}
+
+Other classes and functions supporting the system’s operation.
+
+\paragraph{Utils (drawing helper functions)}
+The \texttt{utils} directory contains low-level functions required for graphical display:
+\begin{itemize}
+    \item \textbf{grid.py}: Drawing the background grid.
+    \item \textbf{lines.py}: Drawing lines, including dashed (\texttt{draw\_dashed\_line}) and dotted (\texttt{draw\_dotted\_line}) styles.
+    \item \textbf{nodes.py}: Displaying nodes (\texttt{draw\_node}) and junctions (\texttt{draw\_junction\_node}).
+    \item \textbf{signal.py}: Drawing railway signals (\texttt{draw\_signal}).
+    \item \textbf{draw\_station.py}: Visual display of stations (\texttt{draw\_station}).
+    \item \textbf{tracks.py}: Drawing tracks (\texttt{draw\_track}).
+\end{itemize}
+
+\paragraph{Services and enums}
+\begin{description}
+    \item[\texttt{services/color\_from\_speed.py}] 
+    A helper function that determines the display color of a track based on its speed, providing visual feedback about speed restrictions.
+    \item[\texttt{enums/edge\_action.py}] 
+    An enumeration defining drawing and editing modes for tracks.
+\end{description}

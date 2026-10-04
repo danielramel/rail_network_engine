@@ -1,0 +1,43 @@
+\subsection{Train Placement module}
+\label{subsec:train-placement-module}
+
+The Train Placement module implements train placement functions within the Setup phase. Its architecture is similar to that of the construction module. Presentation, state management, and control are also separated here.
+
+\begin{description}
+    \item[\texttt{train\_placement\_mode.py}]
+    The central controller of the module. Its responsibilities include initializing the train placement view, instantiating tools, and handling the main event loop during train placement.
+\end{description}
+
+\subparagraph{Models and abstractions (\texttt{models})}
+The \texttt{models} directory contains the base classes required for train placement tools and the common state manager:
+\begin{itemize}
+    \item \textbf{train\_placement\_state.py}: State manager for the train placement mode. This class stores the currently selected tool and the state of train placement previews (for example, the identifier of a train to be removed).
+    \item \textbf{train\_placement\_tool\_controller.py}: Common base class for controllers of individual train placement tools.
+    \item \textbf{train\_placement\_tool\_view.py}: Abstract base class for the view logic of individual tools.
+\end{itemize}
+
+\subparagraph{User interface (\texttt{ui})}
+The elements of the user interface are organized into a shared framework and specific tool implementations.
+
+\begin{description}
+    \item[\texttt{train\_placement\_buttons.py}] A button bar for switching between different train placement tools.
+    \item[\texttt{train\_placement\_common\_view.py}] The base layer of the train placement view. Responsible for drawing static elements (coordinate system, existing tracks, signals, stations, platforms). Active tools draw their own dynamic previews onto this layer, and this class also manages certain preview logic.
+    \item[\texttt{train\_placement\_panel\_strategy.py}] Handles dynamic panel switching using the \textit{Strategy} design pattern, ensuring that the settings associated with the selected tool (for example, train placement) are always displayed.
+    \item[\texttt{train\_placement\_tool\_strategy.py}] Handles switching between tools using the \textit{Strategy} pattern, ensuring that the controller and view of the selected tool are always active.
+\end{description}
+
+\textbf{Structure of train placement tools (\textit{Tools}):}
+In the system, each train placement tool (for example, placing a train, removing a train) follows a unified architecture consisting of three components:
+\begin{enumerate}
+    \item \textbf{Controller:} Handles user interactions (click, keyboard) and updates the tool’s internal state.
+    \item \textbf{View:} Implements visual logic, draws tool-specific previews, and manipulates the preview state in \texttt{train\_placement\_state}.
+    \item \textbf{Panel:} A UI element displaying tool-specific settings and user instructions.
+\end{enumerate}
+The structural design of the Train Placement module and the tools within it is illustrated in Figure \ref{fig:train-placement-ui-models-uml}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{impl/app_architecture/train_placement_module_uml.png}
+    \caption{UML class diagram of the Train Placement module and its tools}
+    \label{fig:train-placement-ui-models-uml}
+\end{figure}

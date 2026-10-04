@@ -1,0 +1,47 @@
+\subsection{Construction (track editor) module}
+\label{subsec:construction-module}
+
+The Construction module implements track editing and infrastructure construction functions within the Setup phase. The module architecture strictly separates presentation, state management, and control.
+
+\begin{description}
+    \item[\texttt{construction\_mode.py}]
+    The central controller of the module. Its responsibilities include initializing the editing view, instantiating tools, and handling the main event loop during editing.
+\end{description}
+
+\subparagraph{Models and abstractions (\texttt{models})}
+The \texttt{models} directory contains the base classes required for tool operation and the common state manager:
+
+\begin{itemize}
+    \item \textbf{construction\_state.py}: The state manager for editing mode. This class stores the currently selected tool and the state of editing previews (for example, visualization of platform placement).
+    \item \textbf{construction\_tool\_panel.py}: Abstract base class for the information and settings panels associated with each tool.
+    \item \textbf{construction\_tool\_controller.py}: Common base class for the controllers of each editor tool.
+    \item \textbf{construction\_tool\_view.py}: Abstract base class for the view logic of each tool.
+\end{itemize}
+
+\subparagraph{User interface (\texttt{ui})}
+The elements of the user interface are organized into a shared framework and specific tool implementations.
+
+\begin{description}
+    \item[\texttt{construction\_buttons.py}] A button bar for switching between different editor tools.
+    \item[\texttt{construction\_common\_view.py}] The base layer of the editor view. Responsible for drawing static elements (coordinate system, existing tracks, signals, stations, platforms). Active tools draw their own dynamic previews on this layer, and this class also manages certain preview logic.
+    \item[\texttt{construction\_panel\_strategy.py}] Handles dynamic panel switching using the \textit{Strategy} design pattern, ensuring that the settings for the selected tool (for example, switch building) are always displayed.
+    \item[\texttt{construction\_tool\_strategy.py}] Handles switching between tools using the \textit{Strategy} pattern, ensuring that the controller and view of the selected tool are always active.
+\end{description}
+
+\textbf{Structure of editor tools (\textit{Tools}):}
+In the system, every editor tool (for example, track builder, signal placer) follows a uniform architecture consisting of four components:
+\begin{enumerate}
+    \item \textbf{Controller:} Handles user interactions (clicks, keyboard) and updates the tool’s internal state.
+    \item \textbf{View:} Implements visual logic, draws tool-specific previews, and manipulates the preview state in \texttt{construction\_state}.
+    \item \textbf{Panel:} A UI element displaying tool-specific settings and user instructions.
+    \item \textbf{Target:} Helper class encapsulating shared geometric logic between the view and the controller. Its task is to identify possible actions on the track based on cursor position (for example, detecting connection to a track end).
+\end{enumerate}
+
+The structural design of the Construction module and its tools is illustrated in Figure \ref{fig:construction-ui-models-uml}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{impl/app_architecture/construction_module_uml.png}
+    \caption{UML class diagram of the Construction module and its tools}
+    \label{fig:construction-ui-models-uml}
+\end{figure}

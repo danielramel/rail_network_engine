@@ -1,0 +1,329 @@
+\subsection{Home Page}
+\label{subsec:home-page}
+When the application starts, the Home Page is displayed. Its upper section automatically lists simulations detected in the default working directory.
+
+The control buttons in the lower bar create a new project or browse and open files stored in another directory.
+Exit the program with the 'Quit' button in the lower-left corner.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{user/images/home_page.png}
+    \caption{Application home page with project selection}
+    \label{fig:home-page}
+\end{figure}
+
+\subsection{Project View and Navigation}
+\label{subsec:map-menu}
+After loading a simulation file, the central Project View becomes active. All editing and simulation functions are available from here.
+\newline
+\subsubsection{Interactions and Error Handling:}
+The following feedback mechanisms assist the user while editing a project:
+\begin{itemize}
+    \item \textit{Text input:} When an operation requires text (e.g. a name or parameter), enter it in the popup window.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.95\textwidth]{user/images/input_simulation_time.png}
+        \caption{Example of text input}
+        \label{fig:input-popup}
+    \end{figure}
+    \item \textit{Visual feedback:} If an element cannot be placed at a position (e.g. because of a collision or invalid geometry), the tool under the cursor turns red.
+    \item \textit{Error messages:} If the user clicks an invalid location or attempts an illegal operation, the program reports the error and its cause in a \textbf{popup notification}.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.95\textwidth]{user/images/alert.png}
+        \caption{Warning error message}
+        \label{fig:alert-popup}
+    \end{figure}
+\end{itemize}
+
+\textbf{Rendering and geometry:}
+The workspace is aligned to an isometric grid.
+\textit{Note:} Although perspective makes a grid diagonal appear longer than its sides, the simulation logic treats grid diagonals and edges as equal in length.
+
+\textbf{Menu system:}
+The menu bar at the top of the view switches between editing modes. A thick border around a button indicates the active function.
+The different views are also available through keyboard shortcuts:
+\begin{itemize}
+    \item \textbf{C} - Track construction (Construction)
+    \item \textbf{T} - Placing Trains (Train placement)
+    \item \textbf{R} - Timetable management (Timetables)
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{user/images/project_view.png}
+    \caption{Project view and top menu bar}
+    \label{fig:project-view}
+\end{figure}
+
+Timetables are managed in a dedicated window because of their functional separation (see Section \ref{subsubsec:timetables}).
+
+
+\subsubsection{Navigating the Workspace}
+\label{subsubsec:map-move-zoom}
+The project area can be explored freely:
+\begin{itemize}
+    \item \textbf{Pan:} Drag the mouse while holding any mouse button.
+    \item \textbf{Zoom in/out:} Use the mouse wheel. Zooming is centered on the current cursor position.
+\end{itemize}
+
+If the view position or zoom differs from the default, a navigation information panel appears in the upper-right corner. Clicking it resets the view to the geometric center of the track and the minimum zoom level. This is the default view when a project is opened.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{user/images/zoomed_in.png}
+    \caption{Navigation information panel while zoomed}
+    \label{fig:zoom-info}
+\end{figure}
+
+\subsubsection{Building Infrastructure (Track Construction)}
+\label{subsubsec:construction}
+This mode is used to construct the railway network topology. Six element types can be selected from the toolbar in the lower-right corner.
+Keyboard shortcuts for selecting elements:
+\begin{itemize}
+    \item \textbf{1} - Track
+    \item \textbf{2} - Tunnel
+    \item \textbf{3} - Signal
+    \item \textbf{4} - Station building
+    \item \textbf{5} - Platform
+    \item \textbf{0} - Delete
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{user/images/construction_buttons.png}
+    \caption{Construction mode toolbar}
+    \label{fig:construction-toolbar}
+\end{figure}
+
+\subsubsection{Laying Track}
+\label{subsubsec:track}
+The track network is the foundation of the project. Construction proceeds as follows:
+\begin{enumerate}
+    \item Click to select the segment start point.
+    \item Move the mouse toward the desired endpoint. The program automatically generates the shortest physically feasible route.
+    \item Click again to confirm the segment.
+\end{enumerate}
+
+\textbf{Chained construction:} After confirmation, the tool remains active and the previous segment endpoint becomes the next start point, enabling continuous construction. The system automatically prevents curves that are too tight for vehicles.
+Cancel the operation or clear the preview with the \textbf{right mouse button}.
+
+\textbf{Parameters:}
+The lower panel defines the track speed limit (shown by color coding) and display type (solid or dashed line).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{user/images/track_placement_anchor.png} \\[0.5em]
+    \includegraphics[width=0.6\textwidth]{user/images/track_construction_different_speeds.png} \\[0.5em]
+    \includegraphics[width=0.6\textwidth]{user/images/track_construction_long.png}
+    \caption{Track construction process and display of different speeds and lengths}
+    \label{fig:track-construction}
+\end{figure}
+
+\subsubsection{Tunnel}
+\label{subsubsec:tunnel}
+The tunnel function enables tracks to cross at different levels. It is not a geographic tunnel simulation, but a logical tool for routing tracks at different levels.
+
+\textit{Placement requirements:}
+\begin{itemize}
+    \item It can only be placed between existing track ends.
+    \item Tunnels may not intersect.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{user/images/tunnel_placement.png}
+    \caption{Placing a tunnel between two track ends}
+    \label{fig:tunnel-placement}
+\end{figure}
+
+\subsubsection{Stations and Platforms}
+\label{subsubsec:station}
+Passenger facilities are defined hierarchically:
+\begin{enumerate}
+    \item \textbf{Station building:} Place it in an open area beside the tracks.
+    \item \textbf{Platform:} It attaches directly to the track and is logically linked to the nearest station building (shown by a dotted line).
+\end{enumerate}
+
+A platform cannot be placed in a switch area (intersection) or on a curved track segment. The station building can be moved later.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{user/images/station_placement.png} \\[0.5em]
+    \includegraphics[width=0.6\textwidth]{user/images/platform_placement.png} \\[0.5em]
+    \includegraphics[width=0.6\textwidth]{user/images/station_movement.png}
+    \caption{Placing and moving stations and platforms}
+    \label{fig:stations-platforms}
+\end{figure}
+
+\subsubsection{Signals}
+\label{subsubsec:signal}
+Traffic signals are placed along the tracks and are oriented relative to the track axis (click to reverse their direction).
+
+\textit{Restricted areas:} For clarity, signals cannot be placed on switches, curves, platforms, or in tunnels.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{user/images/signal_placement.png} \\[0.5em]
+    \includegraphics[width=0.6\textwidth]{user/images/signal_rotation.png}
+    \caption{Placing and reversing a signal}
+    \label{fig:signal-placement}
+\end{figure}
+
+\subsubsection{Deleting Elements}
+\label{subsubsec:delete}
+The delete function removes infrastructure elements. The object under the cursor is highlighted in red.
+\begin{itemize}
+    \item \textbf{Track:} The system attempts to select logically connected track segments together.
+    \item \textbf{Station:} Deleting a station building also automatically removes its associated platforms.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{user/images/deleting_track.png} \\[0.5em]
+    \includegraphics[width=0.8\textwidth]{user/images/deleting_signal.png}
+    \caption{Selecting a track and signal for deletion}
+    \label{fig:deletion}
+\end{figure}
+
+
+\subsection{Placing Trains}
+
+\subsubsection{Placing Rolling Stock}
+\label{subsubsec:train-placement}
+To set the initial state of the simulation, trains must be placed on the track.
+Click the track with the \textit{Add Train} tool to create a new train. Configure its physical parameters (number of cars, maximum speed, acceleration/deceleration) in the lower panel.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{user/images/train_placement.png}
+    \caption{Placing a new train on the track}
+    \label{fig:train-placement}
+\end{figure}
+
+Use the \textit{Delete Train} tool to remove vehicles placed on the track.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{user/images/train_deletion.png}
+    \caption{Removing a train}
+    \label{fig:train-deletion}
+\end{figure}
+
+\subsubsection{Timetable Planning}
+\label{subsubsec:timetables}
+Timetables define vehicle routes and timing. This function uses a separate window for clarity.
+Timetables initially appear in list view; click a route to expand it.
+Expanded list entries show details such as station order, arrival, departure, dwell, and travel times.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{user/images/timetable_list.png}
+    \caption{Timetable list view}
+    \label{fig:timetable-list}
+\end{figure}
+
+\textbf{Editing operations:}
+The 'Add Timetable' button creates a new route. The popup sets its name, color, frequency, and stop timings.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{user/images/timetable_editor.png}
+    \caption{Creating a new timetable}
+    \label{fig:timetable-editor}
+\end{figure}
+
+The following operations are available in the timetable editor:
+\begin{itemize}
+    \item \textbf{Insert station:} Use the '+' button. (Without a selection, it is added at the end of the list.)
+    \item \textbf{Calculate timings:} The software automatically calculates absolute departure and arrival times from the specified dwell and travel times.
+    \item \textbf{Delete:} Use the 'trash' icon.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{user/images/timetable_editor_selected_station.png}
+    \caption{Selecting a station in the timetable editor}
+    \label{fig:timetable-station-select}
+\end{figure}
+
+
+\subsection{Simulation Mode}
+\label{subsec:simulation}
+Start the project with the 'Start Simulation' button and by specifying the start time.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{user/images/simulation_page.png}
+    \caption{Active simulation view}
+    \label{fig:simulation-view}
+\end{figure}
+
+\subsubsection{Time Controls}
+Simulation speed can be controlled from the control panel or with the keyboard:
+\begin{itemize}
+    \item \textbf{SPACE} - Pause / Resume
+    \item \textbf{0} - Pause
+    \item \textbf{1} - Normal speed (1x)
+    \item \textbf{2} - Accelerated (5x)
+    \item \textbf{3} - Maximum speed (25x)
+\end{itemize}
+
+\subsubsection{Traffic Control (Route Management)}
+Safe train operation is achieved by setting routes.
+
+\textbf{Selecting a route:}
+\begin{enumerate}
+    \item Click the start signal (Start).
+    \item Move the cursor over the destination signal (Target) to show the route preview.
+    \item Click the destination signal to set the route.
+\end{enumerate}
+After a successful setup, the start and intermediate signals show 'Clear'. Right-click a signal to cancel the route.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{user/images/route_preview.png}
+    \caption{Route preview (green line)}
+    \label{fig:route-preview}
+\end{figure}
+
+\textbf{Route constraints (blocking):}
+For alternative routes, nodes can be excluded from the search. Select the Start signal, click a node to avoid (shown by a red circle), then select the Target signal.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{user/images/route_before_blockers.png} \\[0.5em]
+    \includegraphics[width=0.95\textwidth]{user/images/route_after_blockers.png}
+    \caption{Route planning with a blocked point. Top: original route; bottom: route after blocking.}
+    \label{fig:route-blockers}
+\end{figure}
+
+\textbf{Automatic block signalling:}
+On long, branch-free sections, routes can be selected in a chain. Hold \textbf{SHIFT} while selecting the destination signal. The system converts all intermediate signals into automatic block signals (filled triangle symbols) that manage occupancy after the train passes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{user/images/auto_signal.png} \\[0.5em]
+    \includegraphics[width=0.6\textwidth]{user/images/auto_signal_multiple.png} \\[0.5em]
+    \includegraphics[width=0.6\textwidth]{user/images/auto_signal_occupied.png}
+    \caption{Operation and occupancy indication of automatic block signals}
+    \label{fig:auto-signal}
+\end{figure}
+
+\subsubsection{Vehicle Monitoring}
+Clicking a train opens its control panel (up to four panels at once).
+\begin{itemize}
+    \item \textbf{Operational controls:} Assign a timetable, start or stop manually, and reverse direction.
+    \item \textbf{Status monitor:} Monitor speed, timetable adherence (delay), and the next destination.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{user/images/train_panels_late_on_time.png}
+    \caption{Train information panels (delay and on-time status)}
+    \label{fig:train-panels}
+\end{figure}
+
+
+\subsubsection{Stopping the Simulation}
+Pressing the 'Stop Simulation' button returns the system to editing mode and clears the simulation state.

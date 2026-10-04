@@ -1,0 +1,50 @@
+\subsection{Setup module}
+\label{subsubsec:setup-module}
+
+The default state of the application; this module is loaded when creating a new project or opening an existing one. The Setup module contains two submodules:
+\begin{itemize}
+    \item \textbf{Construction module:} Track editing functions.
+    \item \textbf{Train Placement module:} Placement of trains on the track.
+\end{itemize}
+
+From an architectural perspective, these submodules were intentionally not placed in the global \texttt{shared} layer because their functionality is limited to the Setup phase. This reduces global namespace pollution and unnecessary dependencies.
+
+\paragraph{Controllers}
+The controller classes responsible for the module’s operation:
+
+\begin{description}
+    \item[\texttt{setup\_mode.py}] 
+    The main controller of the Setup module. It is responsible for controlling the shared functions of the two editing modes (construction and placement) and the initialization steps before starting the simulation (for example, resetting trains to their initial positions).
+    
+    \item[\texttt{setup\_state.py}] 
+    A state management class that records the currently active editing mode.
+    
+    \item[\texttt{setup\_mode\_strategy.py}] 
+    A class implementing the Strategy pattern, which manages the dynamic switching between the Construction and Train Placement modes and the exchange of their specific logic.
+\end{description}
+
+\paragraph{UI components}
+The \texttt{ui} directory contains the shared interface elements used by both Setup submodules:
+
+\begin{itemize}
+    \item \textbf{Mode selector and controls:}
+    \begin{itemize}
+        \item \texttt{setup\_mode\_selector\_buttons.py}: Button row for switching between the two editing modes.
+        \item \texttt{start\_simulation\_button.py}: A button that ends editing and starts the simulation.
+        \item \texttt{timetable\_button.py}: A button that opens the timetable editor interface.
+    \end{itemize}
+    
+    \item \textbf{File and system operations:}
+    \begin{itemize}
+        \item \texttt{save\_button.py}: Saves the current project state.
+        \item \texttt{open\_button.py}: Loads an existing project file.
+        \item \texttt{exit\_button.py}: Exits Setup mode and returns to the main menu (\textit{Home Page}).
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{impl/app_architecture/setup_module_uml.png}
+    \caption{UML class diagram of the Setup module}
+    \label{fig:setup-ui-models-uml}
+\end{figure}

@@ -1,0 +1,115 @@
+\section{Testing}
+\label{sec:testing}
+
+\subsection{Testing methodology}
+
+Because of the component-based architecture, the difference between module white-box and black-box testing is not as sharp as in a traditional application. For example, when testing a component, we often examine both its internal logic (white-box) and its behavior on the user interface (black-box) at the same time.
+
+The test log follows the same structure for each function:
+\begin{itemize}
+        \item \textbf{Given}: A description of the starting state or context.
+        \item \textbf{When}: The user action or event being performed.
+        \item \textbf{Then}: The expected result or end state.
+\end{itemize}
+
+\newcommand{\TestHeader}{
+        \textbf{Test case} & \textbf{GIVEN} & \textbf{WHEN} & \textbf{THEN}\\\hline
+}
+\newenvironment{TestTable}[1][Test table]{
+    \def\TestTableCaption{#1}%
+    \begin{longtable}{|p{0.21\linewidth}|p{0.21\linewidth}|p{0.26\linewidth}|p{0.26\linewidth}|}
+    \hline
+    \TestHeader
+}{
+    \hline
+    \caption{\TestTableCaption}\label{tab:test:\thetable}
+    \end{longtable}
+}
+\subsection{Setup}
+\begin{TestTable}[Setup test cases]
+Exit application from main menu & Menu mode active, no modal window open & User presses the "Quit" button once & The main application window closes and the process exits cleanly (no background tasks remain running)\\\hline
+Reject invalid project loading & Menu mode active, no project open & User selects a project directory containing invalid / missing files & The system shows a modal error message and the project state remains unchanged\\\hline
+Open valid project & Menu mode active, no project loaded & User browses to and confirms a valid project structure & The project state loads and editing mode becomes available\\\hline
+\end{TestTable}
+\subsection{Construction}
+\paragraph{Tracks}
+\begin{TestTable}[Track construction test cases]
+Disallow building on a station area & Track mode active, station selectable & User clicks on a station area while building a track & The system does not create a track element and shows a modal or inline error message\\\hline
+Feedback on design speed change & Track mode active, speed panel visible & User changes the speed (for example, 80→120 km/h) & The color of the preview node following the cursor reflects the new speed category\\\hline
+Create a simple (two-point) straight segment & Track mode active, no build in progress & User selects two different points with a left click & A new track segment is created exactly between the two points and the endpoints are locked\\\hline
+Create a multi-point track path & Track mode active & User selects 3 points in sequence & A continuous, traversable multi-segment section is created, connected in order\\\hline
+Create an intersection with an existing track & Track mode active, existing track can be intersected & User drags a new section across an existing track & The system automatically updates the intersection point to a crossing element\\\hline
+Track segment length matches configuration & Track mode active, length parameter set & User builds a new section & The actual length of the created section (m) is within tolerance of the configured value\\\hline
+\end{TestTable}
+
+\paragraph{Tunnels}
+\begin{TestTable}[Tunnel construction test cases]
+Reject tunnel start on empty area & Tunnel mode active, no starting point & User clicks on an empty map point & The system does not start building the tunnel and shows an error message\\\hline
+Reject tunnel start inside a station area & Tunnel mode active & User clicks on a station area & No starting point is created and an error message is shown\\\hline
+Reject tunnel start on a signal & Tunnel mode active & User clicks on a signal object & No starting point is created and an error message is shown\\\hline
+Reject tunnel start inside an existing tunnel & Tunnel mode active & User clicks on a track segment running through a tunnel & Operation rejected and an error message is shown\\\hline
+Reject invalid endpoint & First (start) point selected validly & User chooses an incompatible endpoint & The system does not close the tunnel and shows an error message\\\hline
+Create a valid tunnel & Tunnel mode active, compatible endpoints & User selects the second endpoint & A closed tunnel object is created between the two endpoints, status: ready\\\hline
+\end{TestTable}
+
+\paragraph{Signals}
+\begin{TestTable}[Signal construction test cases]
+Reject signal placement in a tunnel & Signal mode active & User clicks on a track segment within a tunnel & No object is created and an error message is shown\\\hline
+Reject signal placement on a station & Signal mode active & User clicks on a station area & No object is created and an error message is shown\\\hline
+Install a valid signal & Signal mode active, free track segment available & User clicks on a track segment & A new signal object is created with a fixed direction\\\hline
+Reverse signal direction & Signal mode active, signal selectable & User clicks the signal & The signal direction rotates 180°, and states are synchronized\\\hline
+Reject signal on curved track & Signal mode active & User clicks on a curved segment & No installation occurs and an error message is shown\\\hline
+Reject signal on a platform & Signal mode active & User clicks on a platform object & No installation occurs and an error message is shown\\\hline
+\end{TestTable}
+
+\paragraph{Stations}
+\begin{TestTable}[Station construction test cases]
+Reject station construction on track & Station mode active & User clicks on a track element & No station is created and an error message is shown\\\hline
+Start station naming panel & Station mode active, empty area available & User clicks on an empty area & A naming panel appears modally, with focus on the name field\\\hline
+Reject empty station name & Naming panel active & User tries to save with an empty field & Error message; station not created\\\hline
+Reject duplicate station name & Naming panel active, name already exists & User saves an existing name & Error message; station not created\\\hline
+Accept valid station name & Naming panel active, unique and valid name & User presses the save button & A new station is created with the name stored\\\hline
+Reject construction on another station & Station mode active & User clicks on an existing station & No new station is created and an error message is shown\\\hline
+Move station by drag & Station mode active, station selectable & User clicks and drags to a new coordinate & Station position is updated, and the relative placement of connected platforms remains unchanged\\\hline
+\end{TestTable}
+
+\paragraph{Platforms}
+\begin{TestTable}[Platform construction test cases]
+Reject platform construction on short segment & Platform mode active, segment length < minimum & User clicks on a short segment & No platform is created and an error message is shown\\\hline
+Preview configured platform length & Platform mode active, length parameter known & User moves the cursor over a valid segment & The preview platform graphic is displayed according to the configured length\\\hline
+Display platform preview on click & Platform mode active & User clicks on a valid track segment & The platform preview object is anchored to the segment until station assignment\\\hline
+Associate platform with station & Platform preview active, station available & User clicks on a station & The platform is finalized and connected to the station entity\\\hline
+\end{TestTable}
+
+\paragraph{Removal of track elements}
+\begin{TestTable}[Removal of track elements - test cases]
+Reject removal of an active train path & Removal mode active, train occupies track & User selects a track segment used by a moving train & No removal occurs; a warning is shown\\\hline
+Remove rail segment & Removal mode active, valid track segment & User clicks a track segment & The segment is deleted and dependent signal and station references are updated\\\hline
+Remove signal & Removal mode active, signal present & User clicks a signal object & Signal object is removed from graph and linked references are cleared\\\hline
+Remove station & Removal mode active, station selectable & User selects a station object & Station is removed and related platforms are detached\\\hline
+Remove tunnel & Removal mode active, tunnel selectable & User selects a tunnel object & The tunnel object is removed and linked track geometry is cleaned\\\hline
+\end{TestTable}
+
+\subsection{Simulation}
+\paragraph{Train control}
+\begin{TestTable}[Train control test cases]
+Assign timetable to train & Simulation mode active, train selectable & User chooses a timetable from the drop-down menu & The selected train receives the assigned schedule and the timetable status updates\\\hline
+Start train from station & Simulation mode active, train waiting at station & User presses the start button on the train panel & The train begins moving according to the assigned timetable\\\hline
+Change train direction & Train running, valid route exists & User switches the direction on the control panel & The train direction changes and movement continues along the correct path\\\hline
+Signal stop at red & Track ahead blocked by red signal & User starts the train & The train stops before the signal and waits for the aspect to change\\\hline
+Accelerate train to target speed & Train active, controller available & User selects a higher speed setting & The train accelerates to the target speed within the configured ramp limits\\\hline
+\end{TestTable}
+
+\paragraph{Route reservation and interlocking}
+\begin{TestTable}[Route reservation test cases]
+Reserve track section & Simulation mode active, signal and route valid & User selects a route for a train & The section is marked as reserved and cannot be assigned to another train\\\hline
+Reject conflicting reservation & Another train already holds the route & User tries to reserve the same section & Reservation is denied and a conflict warning is shown\\\hline
+Release reserved track after passing & Train has completed the route or exited the section & User waits for route completion & The section is released and available for new reservation\\\hline
+\end{TestTable}
+
+\paragraph{Simulation timeline}
+\begin{TestTable}[Simulation time control test cases]
+Pause simulation & Simulation running & User clicks the pause button & Time advances stop and all objects freeze\\\hline
+Fast-forward simulation & Simulation paused or running & User clicks the acceleration button & Time step increases and train movement speeds up according to the multiplier\\\hline
+Reset to initial state & Simulation active or paused & User exits simulation mode and returns to setup & All trains and state objects reset to the saved setup state\\\hline
+\end{TestTable}

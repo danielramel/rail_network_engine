@@ -1,0 +1,61 @@
+\documentclass[
+]{elteikthesis}[2024/04/26]
+
+\usepackage{longtable}
+
+\title{Railway Track Network and Timetable Planning Application}
+\date{2026}
+\author{Dániel Ramel - ZC8YR8}
+\degree{BSc in Computer Science}
+\supervisor{Dr Gergely Gombos}
+\affiliation{Associate Professor}
+\university{Eötvös Loránd University}
+\faculty{Faculty of Informatics}
+\department{Department of Information Systems}
+\city{Budapest}
+\logo{elte_cimer_szines}
+\addbibresource{elteikthesis.bib}
+
+\begin{document}
+\documentlang{english}
+\maketitle
+\tableofcontents
+\cleardoublepage
+
+\input{intro.tex}
+\cleardoublepage
+\input{user/user.tex}
+\cleardoublepage
+\input{impl/impl.tex}
+\cleardoublepage
+\input{sum.tex}
+\cleardoublepage
+\input{further_development.tex}
+
+\chapter*{\acklabel}
+\addcontentsline{toc}{chapter}{\acklabel}
+I would first like to express my gratitude to my supervisor, Dr Gergely Gombos, whose professional advice and methodological guidance made it possible to conduct an in-depth analysis of a research topic that is particularly relevant and important to me.
+
+I am also grateful to my mother, whose multidisciplinary consultations and guidance in the theory of science supported me throughout the preparation of this thesis.
+
+I would like to thank my fellow students Borbála Varga and János Godó for their moral support and constructive assistance during the critical phases of the research process.
+
+Finally, I am especially grateful to Tibor Fadgyas and László Schmieder for the foundational teaching of programming paradigms and computational thinking that shaped my career path and academic interests.
+
+\phantomsection
+\addcontentsline{toc}{chapter}{\biblabel}
+\printbibliography[title=\biblabel]
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\lstfigurelabel}
+\listoffigures
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\lsttablelabel}
+\listoftables
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\lstcodelabel}
+\lstlistoflistings
+\cleardoublepage
+\end{document}

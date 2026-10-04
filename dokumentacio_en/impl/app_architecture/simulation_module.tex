@@ -1,0 +1,60 @@
+\subsection{Simulation module}
+\label{subsec:simulation-module}
+
+The Simulation module is the execution unit of the system, responsible for real-time train control, validation of interlocking logic (signals, routes), and the execution of the physical simulation. The module architecture consistently applies the model-view-controller (MVC) pattern, strictly separating state management, presentation, and control logic.
+
+\begin{description}
+    \item[\texttt{simulation\_mode.py}]
+    The entry point and main controller of the simulation environment (\textit{Main Controller}). Its responsibilities include initializing the execution environment, including the instantiation of the interlocking logic, and monitoring the central event loop.
+\end{description}
+
+\paragraph{Models (\texttt{models})}
+The layer storing business logic and data structures:
+\begin{description}
+    \item[\texttt{simulation\_state.py}] 
+    The central state management entity of the simulation. It synchronizes simulation time, tracks actively selected vehicles, and manages the visual preview of route configuration (\textit{preview}).
+\end{description}
+
+\subsubsection{User interface (\texttt{ui})}
+The \texttt{ui} directory contains the graphical components responsible for simulation control and visual feedback.
+
+\paragraph{General UI elements}
+\begin{description}
+    \item[\texttt{simulation\_controller.py}] 
+    The class implementing the module’s interaction logic. It mediates between user input (mouse, keyboard) and the simulation model, ensuring propagation of state changes.
+    
+    \item[\texttt{simulation\_view.py}] 
+    The class responsible for graphical rendering. It renders dynamic objects (trains), static infrastructure (signals, tracks), and active routes in real time on the screen.
+    
+    \item[\texttt{time\_control\_buttons.py}] 
+    A control interface for manipulating simulation time, providing functions to accelerate, slow down, or pause the simulation.
+    
+    \item[\texttt{time\_display.py}] 
+    Digital display of simulated system time.
+    
+    \item[\texttt{end\_simulation\_button.py}] 
+    A controller element for terminating the simulation process and returning to the editor (Setup) mode.
+\end{description}
+
+\paragraph{Train control panels (\texttt{ui/panel})}
+The complexity of vehicle control justified placing the components related to train control in a dedicated \texttt{panel} package.
+
+\begin{description}
+    \item[\texttt{train\_panel\_manager.py}] 
+    Lifecycle manager for vehicle panels. Dynamically manages the creation, display, and refresh of control panel instances associated with trains selected by the user.
+    
+    \item[\texttt{train\_panel.py}] 
+    Vehicle-specific control panel. It provides an interface for locomotive control (start, direction change) and displays train telemetry data in real time (for example, current speed) and the status of the assigned timetable.
+    
+    \item[\texttt{schedule\_selector.py}] 
+    Timetable selection component (Qt widget integration). It allows the user to assign one schedule from the database to a given train.
+\end{description}
+
+The structure of the Simulation module and the relationships between classes are illustrated in Figure \ref{fig:simulation-module-uml}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{impl/app_architecture/simulation_module_uml.png}
+    \caption{UML class diagram of the Simulation module and its components}
+    \label{fig:simulation-module-uml}
+\end{figure}

@@ -1,0 +1,117 @@
+\chapter{User Manual}
+\label{ch:user}
+
+This chapter provides a comprehensive guide to installing and operating the application. It covers system requirements, installation, the user interface, and workflows for effective planning and traffic control.
+
+\section{System Requirements and Installation}
+
+\subsection{System Requirements}
+\label{sec:requirements}
+The following hardware and software configuration is required for the simulation software to run smoothly. Although the application uses 2D rendering, processor performance is important because of the complex pathfinding algorithms and simulation logic.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{ | m{0.25\textwidth} | m{0.3\textwidth} | m{0.3\textwidth} | }
+        \hline
+        \textbf{Component} & \textbf{Minimum Requirement} & \textbf{Recommended Configuration} \\
+        \hline
+        \emph{Operating System} & Windows 10, macOS 10.13+, or a modern Linux distribution & Windows 10/11 (64-bit) \\
+        \hline
+        \emph{Processor (CPU)} & Dual-core processor (e.g. Intel Core i3 / AMD Ryzen 3) & Quad-core processor, 3.0 GHz+ (e.g. Intel Core i5 / AMD Ryzen 5) \\
+        \hline
+        \emph{Memory (RAM)} & 4 GB & 8 GB or more \\
+        \hline
+        \emph{Display} & 1280x720 resolution & 1920x1080 (Full HD) resolution \\
+        \hline
+    \end{tabular}
+    \caption{System Requirements}
+    \label{tab:requirements}
+\end{table}
+
+\subsection{Installing the Application}
+\label{sec:installation}
+The software is Python-based, so the Python environment and required libraries must be installed before it can be run.
+
+\textbf{1. Installing the Python environment:}
+Download and install the latest stable version of Python 3 from the official \texttt{python.org} website. During installation, select the "Add Python to PATH" option.
+
+\textbf{2. Installing dependencies:}
+The application requires external libraries for graphics rendering and network handling. Open a command prompt (Command Prompt / Terminal) and run the following command:
+
+\begin{verbatim}
+pip install pygame networkx PyQt6
+\end{verbatim}
+
+The command automatically downloads and installs the \texttt{pygame} (rendering), \texttt{networkx} (graph management), and \texttt{PyQt6} (user interface) modules. Verify installation by displaying their version numbers.
+
+\section{Operating Environment and Permissions}
+\label{sec:users}
+
+The application architecture is optimized for local, single-user operation. The system does not require a central server connection or user authentication.
+
+This design provides the following benefits to the user:
+\begin{itemize}
+    \item \textbf{Immediate access:} There is no sign-in procedure or role-based restriction; all design and simulation functions are immediately and fully available after starting the software.
+    \item \textbf{Simplified file management:} The system does not use file locking or concurrent-access management, so project files can be copied and moved freely at the operating-system level.
+\end{itemize}
+The software structure supports rapid prototyping and independent engineering work without unnecessary administrative overhead.
+
+\section{Hardware Requirements and Ergonomics}
+\label{sec:supported-devices}
+
+The software was designed with the complexity of railway timetable planning and network editing in mind. The supported environment, adapted to dispatcher and engineering workstations, is as follows:
+
+\begin{itemize}
+    \item \textbf{Platform:} Desktop computer or laptop.
+    \item \textbf{Input devices:} Using a mouse and keyboard is strongly recommended for precise track editing (e.g. track geometry and signal placement). Touchscreen control is not supported.
+\end{itemize}
+
+For these reasons, mobile devices (smartphones and tablets) are not supported, as their screen sizes and input methods do not allow the software functions to be used without compromise.
+
+\section{Detailed Description of Application Functions}
+\label{sec:detailed-functions}
+
+The following sections describe the application menu system, the steps for editing tracks, and the functions of the simulation view.
+
+\input{user/pages.tex}
+
+\subsection{Project Management (Saving and Loading)}
+\label{subsec:save-load}
+
+Project file management is a key application function that ensures workflow continuity. Projects are stored in the standard \texttt{.json} format, keeping the data portable.
+File operations are available through the function buttons in the lower-left corner and keyboard shortcuts.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.1\textwidth]{user/images/save_open_exit.png}
+    \caption{Save, Load, and Exit buttons}
+    \label{fig:save-load-buttons}
+\end{figure}
+\subsubsection{Saving (Save)}
+The save state is indicated visually by changes to the save icon:
+\begin{itemize}
+    \item \textbf{In sync:} The floppy-disk icon in its default state indicates that the project is saved.
+    \item \textbf{Modified:} If the project has changed since the last save, an 'x' indicator or modified-state marker appears next to the icon.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.1\textwidth]{user/images/unsaved.png}
+        \caption{Modified-state indicator}
+        \label{fig:unsaved-icon}
+    \end{figure}
+    \item \textbf{Feedback:} After a successful save, the program briefly displays a check mark.
+\end{itemize}
+
+\textbf{Save options:}
+\begin{itemize}
+    \item \textbf{Quick save:} The \textbf{CTRL + S} shortcut immediately overwrites the current file with the changes.
+    \item \textbf{Save as:} Clicking the save button opens a dialog where the project can be saved under a new name.
+\end{itemize}
+
+\textit{Safety feature:} If the user exits or opens a new project without saving, a warning dialog offers to save the changes.
+
+\subsubsection{Loading (Load)}
+Restore previous sessions with the \textbf{CTRL + O} shortcut or the folder-shaped 'Load' icon.
+Select the desired \texttt{.json} file in the file dialog.
+The system validates project files and loads only valid structures. An error message is shown for corrupted or incompatible files.
+
+\subsubsection{Returning to the Main Menu}
+Use the 'Exit' button in the lower-left corner to leave the editor and return to the Home Page. The current project closes (with a save warning) and the project selection screen is displayed.

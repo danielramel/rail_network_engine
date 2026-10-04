@@ -1,0 +1,46 @@
+\subsection{Assets folder}
+\label{subsec:assets_folder}
+
+The \texttt{assets} directory contains the static resources used by the application, primarily icons and images related to the graphical user interface (GUI). Icons are located under the \texttt{assets/icons/} path; each is a separate PNG file. The filenames reflect the function they represent, which supports consistent references and easy maintenance. The primary source of the icons and images is The Noun Project (https://thenounproject.com/).
+
+\paragraph{Main icons}
+General, application-level icons are located at the root of \texttt{assets/icons/}:
+\begin{description}
+    \item[\texttt{app.png}] The main application icon.
+    \item[\texttt{save.png}] Save operation icon.
+    \item[\texttt{saved.png}] Visual indicator of saved state.
+    \item[\texttt{unsaved.png}] Indicator of modified (unsaved) state.
+    \item[\texttt{open.png}] Open operation icon.
+    \item[\texttt{exit.png}] Exit operation icon.
+    \item[\texttt{construction.png}] Track editor mode indicator.
+    \item[\texttt{train\_placement.png}] Train placement mode indicator.
+    \item[\texttt{timetable.png}] Timetable window/mode indicator.
+\end{description}
+
+\paragraph{Subdirectories and module icons}
+Icons are also organized in modular folders by theme:
+\begin{description}
+    \item[\texttt{assets/icons/construction/}] Icons related to the track editor mode:
+        \begin{description}
+            \item[\texttt{bulldoze.png}] Delete tool icon.
+            \item[\texttt{rail.png}] Track tool icon.
+            \item[\texttt{signal.png}] Signal tool icon.
+            \item[\texttt{station.png}] Station tool icon.
+            \item[\texttt{platform.png}] Platform tool icon.
+            \item[\texttt{tunnel.png}] Tunnel tool icon.
+        \end{description}
+    \item[\texttt{assets/icons/train\_placement/}] Train placement mode icons:
+        \begin{description}
+            \item[\texttt{place\_train.png}] Train placement icon.
+            \item[\texttt{remove\_train.png}] Train removal icon.
+        \end{description}
+    \item[\texttt{assets/icons/simulation/}] Simulation control icons:
+        \begin{description}
+            \item[\texttt{play.png}] Start simulation.
+            \item[\texttt{pause.png}] Pause simulation.
+            \item[\texttt{fast.png}] Accelerated playback.
+            \item[\texttt{super\_fast.png}] High-speed acceleration.
+        \end{description}
+\end{description}
+
+The structure listed here supports consistent icon usage across UI components and makes resource identification, replacement, and expansion easier.

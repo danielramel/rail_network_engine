@@ -1,0 +1,23 @@
+\subsection{Timetable module}
+\label{subsec:timetable-module}
+
+The \texttt{timetable} module provides full management of train timetables, including their graphical display. From a technological perspective, this module is separate from the rest of the project: the graphical user interface (GUI) is based on the native widgets of the \texttt{PyQt6} framework, taking advantage of its advanced window management and event-driven capabilities for complex data entry tasks.
+
+\subsubsection{Windows and dialogs}
+
+\begin{description}
+    \item[\texttt{timetable\_window.py}] 
+    A class based on \texttt{QDialog} (PyQt6), serving as the entry point for timetable management. It is responsible for listing, organizing, and coordinating management operations (create, delete, modify) for timetables stored in the system.
+
+    \item[\texttt{timetable\_editor\_dialog.py}] 
+    A complex editor interface based on \texttt{QMainWindow} (PyQt6). This class implements the logic needed for detailed timetable editing, enabling precise configuration of stations, stopping times, and departure conditions.
+\end{description}
+
+\subsubsection{Style definitions (\texttt{stylesheets})}
+
+The visual style of the interfaces is defined by the following files:
+
+\begin{itemize}
+    \item \texttt{timetable\_editor\_stylesheet.py}: The visual rule set for the editor window components.
+    \item \texttt{timetable\_window\_stylesheet.py}: Style definition for the timetable selection window.
+\end{itemize}

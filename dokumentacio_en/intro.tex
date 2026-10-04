@@ -1,0 +1,58 @@
+\section*{Abstract}
+Increasing the competitiveness of rail transport and using available resources efficiently are among the major challenges of contemporary transport planning. A paradigm shift can be observed in Europe and in modern railway planning: the traditional infrastructure-driven approach is gradually being replaced by timetable-based planning. Its essence is that infrastructure development is not an end in itself, but serves the desired level of service, typically an Integrated Timed Transfer system~\cite{timetabling2021_strategic}.
+
+This thesis presents the design and implementation of an offline desktop application supporting this methodology. The software enables the railway infrastructure and timetable structure to be handled together and iteratively. Users can modify geometric track elements, such as turnouts, track connections and passing loops, while editing service timetables. The central function is the compatibility check between the two subsystems: the application indicates whether the planned infrastructure can operate the desired regular timetable without conflicts~\cite{fuchs2022_infrastructure_aware}.
+
+The thesis describes the software architecture, the applied algorithms and the ergonomic design of the user interface. The result is a decision-support tool that reduces the risk of unnecessary investment and improves economic efficiency by identifying only interventions required for timetable stability~\cite{robust_rail_2023_design}.
+
+\section*{List of abbreviations}
+\begin{description}
+	\item[JSON] JavaScript Object Notation
+	\item[ITF] Integrated Timed Transfer System
+	\item[UI] User Interface
+	\item[GUI] Graphical User Interface
+\end{description}
+
+\section*{Glossary}
+\begin{description}
+	\item[Passing loop] A section of single-track railway where two tracks run in parallel over a longer distance, allowing opposing trains to pass without stopping.
+	\item[Interlocking] A technical system that ensures safe railway operation, including the control and supervision of signals, points and other traffic-control devices.
+	\item[Signal] A visual device that informs train drivers whether movement is permitted and under which conditions, such as a speed restriction.
+	\item[Track connection] A track section that allows trains to move from one track to another, for example through points or crossings.
+	\item[Protection] The protective zone provided by railway signals, preventing a train from entering a section while the preceding train is still there.
+	\item[Occupied section] The state of a track section or block when a train is present and the section is therefore unavailable to other trains.
+	\item[Block] The section of railway between two signals or stations. A block can be occupied by only one train at a time.
+	\item[Automatic block signal] A signalling system that automatically manages block occupancy and train movements. After a train has passed, the signal automatically permits the next train to proceed.
+	\item[Route] The set of track sections controlled by a signal or interlocking for a train movement.
+\end{description}
+
+\chapter{Introduction}
+\label{ch:intro}
+
+\section{Subject area}
+The requirements of sustainable mobility and economic efficiency are fundamentally changing how transport-development projects are prepared. Large investments, especially in fixed-track infrastructure, involve high costs and long service lives; consequently, planning errors or suboptimal decisions can determine the quality and cost efficiency of a region's transport for decades. This thesis investigates and develops software supporting railway infrastructure investment planning, with particular attention to the close relationship between timetables and track conditions. In line with modern European trends, the development focuses on a service-oriented approach in which the timetable is not a passive consequence of infrastructure, but an active driver of planning~\cite{timetable_innovations2024_demand}.
+
+\section{Motivation and objectives}
+The topic was motivated by both personal and professional considerations. My long-standing interest in public transport systems, together with practical experience, revealed planning anomalies occurring in both domestic and international practice. Investments involving substantial capital do not always produce the expected improvement in service quality; in other cases, more careful systems-oriented planning could have produced a considerably more efficient system.
+
+Examples include the duplication of sections of the railway around Lake Balaton and the station spacing of Budapest Metro Line 4~\cite{veke_m4_2020}, where infrastructure conditions and actual passenger or timetable requirements do not always correspond.
+
+The primary objective of this thesis is to create a software tool that bridges the track-construction and timetable-editing phases. The aim is an ergonomic, easy-to-use application in which planning engineers can project timetable concepts, especially regular interval timetables, directly onto the planned infrastructure and immediately detect bottlenecks or unnecessary capacity.
+
+\section{Background and the concept of timetable-based planning}
+Planning and constructing large fixed-track infrastructure projects is among the most expensive and complex tasks in transport development. Modern railway and suburban-transport development is undergoing a paradigm shift: the focus is moving from simply building infrastructure towards service-oriented, timetable-based planning. The application presented in this thesis supports this process by providing an iterative simulation environment in which timetable concepts and track geometry can be optimised together.
+
+In the traditional approach, infrastructure is often developed first and the service is adapted to the physical constraints that have already been built. By contrast, the software developed here is based on continuous iteration during the planning phase in order to achieve the best cost-benefit ratio. The user can modify the timetable structure and the required infrastructure elements, such as points, signals and speed restrictions, in parallel until the desired balance is reached.
+
+An important design objective was to support the creation and analysis of regular interval timetables (ITF, Integrated Timed Transfer). Domestic and international experience shows that predictable, regularly repeating timetables built around connections are particularly attractive to passengers. The software makes it possible to model the minimum infrastructure interventions required for introducing a given regular structure.
+
+Overall, the application does not replace infrastructure investment: capacity problems still require physical intervention. Instead, it makes investment more targeted and optimised. It supports the principle of “timetable first” while allowing necessary infrastructure corrections to be simulated.
+
+\section{Hungarian examples}
+In recent years, the service-oriented, timetable-based approach has become increasingly important in Hungarian railway development. During preparation of the Budapest Agglomeration Railway Strategy (BAVS)~\cite{budapest_agglomeration_strategy}, an approach based primarily on infrastructure lists was replaced by one that derives interventions from the desired service level: a dense, connection-oriented suburban timetable. The strategy emphasises regular intervals, transfer connections and synchronisation at hubs.
+
+The Esztergom--Budapest railway line illustrates the effect of integrated planning. After renovation, construction of passing loops where required by the timetable and introduction of a regular, predictable service, annual passenger numbers increased from approximately 2.2 million to 5.8 million~\cite{budapest_esztergom_nr_of_passenger}. This demonstrates that coordinated optimisation of capacity, reliability and timetable structure generates substantially more demand than an isolated infrastructure project.
+
+These domestic experiences reinforce the purpose of the software presented in this thesis: supporting iterative infrastructure planning starting from a timetable concept~\cite{timetabling2021_strategic}. The application provides an environment in which a possible regular timetable identifies critical infrastructure elements, such as passing loops, station-track capacity and signal spacing, avoiding over- or under-dimensioning and reducing the risk of unnecessary investment.
+
+The development of the Southern Railway Ring, one of the largest current Hungarian railway projects, also reflects timetable-driven investment logic~\cite{delikorvasut_hu}. The planned three-track section between Kelenföld and Ferencváros is intended not merely to increase capacity, but to separate dense suburban and long-distance services from freight and diversion traffic without conflicts. The planned service level imposes headway and recovery-time requirements that could not be reliably maintained on two tracks during peak periods. This demonstrates that an explicitly defined timetable demand precedes and justifies infrastructure expansion.
