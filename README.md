@@ -4,6 +4,8 @@
 
 Rail Simulator is my thesis project: a decision-support application for exploring the relationship between railway infrastructure and service-oriented timetable planning. It brings infrastructure design, timetable creation, and train movement simulation together in one environment, allowing users to evaluate how network changes influence day-to-day railway operations.
 
+You can find the full thesis paper in english [here](/thesis_en.pdf) and in hungarian [here](/thesis_hu.pdf).
+
 ---
 
 ## Screenshots
