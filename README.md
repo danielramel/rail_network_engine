@@ -45,6 +45,10 @@ You can find the full thesis paper in english [here](/thesis_en.pdf) and in hung
 	<img src="dokumentacio/user/images/timetable_editor_selected_station.png" alt="Selected station in the timetable editor" width="70%">
 </p>
 
+## Window behavior
+
+The simulator starts in a maximized, fixed-size window. It uses normal windowed mode rather than forced fullscreen, so other applications can appear in front of it without changing or hiding the simulator.
+
 # Functional Capabilities
 
 ## Infrastructure Construction

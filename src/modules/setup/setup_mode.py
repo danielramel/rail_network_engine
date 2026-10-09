@@ -1,9 +1,6 @@
 import json
-from tkinter import messagebox
 from core.graphics.graphics_context import GraphicsContext
 from shared.models.app_state import AppState
-from tkinter import filedialog
-import tkinter as tk
 from core.models.railway.railway_system import RailwaySystem
 from modules.setup.setup_mode_strategy import SetupModeStrategy
 from modules.setup.setup_state import SetupState
@@ -16,6 +13,7 @@ from modules.setup.ui.exit_button import ExitButton
 from modules.setup.ui.open_button import OpenButton
 from modules.setup.ui.save_button import SaveButton
 from modules.setup.ui.setup_mode_selector_buttons import SetupModeSelectorButtons
+from shared.ui.utils.file_dialog import confirm_unsaved_changes, open_json_file, save_json_file
     
 
 class SetupMode(UIController, FullScreenUIComponent):
@@ -44,13 +42,7 @@ class SetupMode(UIController, FullScreenUIComponent):
             self._railway.mark_as_saved()
             return True
         
-        root = tk.Tk()
-        root.withdraw()
-        filepath = filedialog.asksaveasfilename(
-            defaultextension=".json",
-            filetypes=[("JSON files", "*.json"), ("All files", "*.*")],
-            title="Save simulation as..."
-        )
+        filepath = save_json_file("Save simulation as...")
         if not filepath:
             return False # User cancelled save dialog
             
@@ -64,15 +56,12 @@ class SetupMode(UIController, FullScreenUIComponent):
         except Exception as e:
             self._graphics.alert_component.show_alert(f"Failed to save file: {filepath}\nIssue with saving: {str(e)}")
             return False
-        finally:
-            root.destroy()
-        
           
     def _confirm_unsaved_changes(self) -> bool:
         if self._railway.is_saved:
             return True
         
-        result = messagebox.askyesnocancel("Unsaved Changes", 
+        result = confirm_unsaved_changes("Unsaved Changes",
             "You have unsaved changes. Save before proceeding?")
         if result is True: # Save
             saved = self._on_save()
@@ -92,14 +81,9 @@ class SetupMode(UIController, FullScreenUIComponent):
         contin = self._confirm_unsaved_changes()
         if not contin:
             return None
-        root = tk.Tk()
-        root.withdraw()
+        filepath = None
         try:
-            filepath = filedialog.askopenfilename(
-                defaultextension=".json",
-                filetypes=[("JSON files", "*.json"), ("All files", "*.*")],
-                title="Open simulation from..."
-            )
+            filepath = open_json_file("Open simulation from...")
             if not filepath:
                 return None
 
@@ -110,5 +94,3 @@ class SetupMode(UIController, FullScreenUIComponent):
         except Exception as e:
             self._graphics.alert_component.show_alert(f"Failed to load file: {filepath}\nIssue with loading: {str(e)}")
             self._state.app_state.filepath = None
-        finally:
-            root.destroy()

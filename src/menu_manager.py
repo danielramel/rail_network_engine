@@ -1,4 +1,5 @@
 import pygame
+from pygame._sdl2 import Window
 from enum import Enum, auto
 from shared.controllers.app_controller import AppController
 from home_page_screen import HomePageScreen
@@ -19,7 +20,10 @@ class MenuManager:
         
         self.qt_app = QApplication.instance() or QApplication(sys.argv)
         
-        self.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+        desktop_sizes = pygame.display.get_desktop_sizes()
+        desktop_size = desktop_sizes[0] if desktop_sizes else (1280, 720)
+        self.screen = pygame.display.set_mode(desktop_size)
+        self._maximize_window()
         pygame.key.set_repeat(500, 50)  # 500ms initial delay, 50ms between repeats, important for backspace
         pygame.display.set_caption("Rail Simulator")
         pygame.display.set_icon(pygame.image.load("src/assets/icons/app.png"))
@@ -52,11 +56,6 @@ class MenuManager:
                 if event.type == pygame.QUIT:
                     running = False
                     break
-                # if event.type == pygame.KEYDOWN:
-                #     if event.key == pygame.K_ESCAPE:
-                #         running = False
-                #         break
-                
                 self._states[self._current_state].dispatch_event(event)
             
             # Process Qt events without blocking (allows Qt windows to function)
@@ -70,3 +69,10 @@ class MenuManager:
                 self._states[self._current_state].tick()
 
         pygame.quit()
+
+    @staticmethod
+    def _maximize_window():
+        window = Window.from_display_module()
+        window.resizable = True
+        window.maximize()
+        window.resizable = False

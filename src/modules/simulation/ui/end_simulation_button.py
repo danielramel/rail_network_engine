@@ -4,8 +4,7 @@ from shared.ui.models.button import Button
 from core.models.event import Event
 from core.config.color import Color
 import pygame
-import tkinter as tk
-from tkinter import messagebox
+from shared.ui.utils.file_dialog import confirm_action
 
 class EndSimulationButton(Button):
     def __init__(self, screen: pygame.Surface, on_end: Callable):
@@ -27,13 +26,10 @@ class EndSimulationButton(Button):
     def _on_click(self, click: Event) -> None:
         if click.is_right_click:
             return
-        root = tk.Tk()
-        root.withdraw()
-        result = messagebox.askyesno(
+        result = confirm_action(
             "End Simulation",
             "Are you sure you want to end the simulation?\n\nAll progress will be lost."
         )
-        root.destroy()
         if result:
             self._on_end()
 
