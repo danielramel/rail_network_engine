@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { TimeControlMode } from '../src/modules/simulation/models/simulation_state';
 
 const fixturesDir = fileURLToPath(
-  new URL('../../MIGRATION/fixtures/', import.meta.url),
+  new URL('../fixtures/', import.meta.url),
 );
 const webDir = fileURLToPath(new URL('../', import.meta.url));
 

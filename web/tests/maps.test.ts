@@ -7,12 +7,12 @@ import { RailwaySystem } from '../src/core/models/railway/railway_system';
 
 const mapsFixture = JSON.parse(
   readFileSync(
-    fileURLToPath(new URL('../../MIGRATION/fixtures/maps.json', import.meta.url)),
+    fileURLToPath(new URL('../fixtures/maps.json', import.meta.url)),
     'utf8',
   ),
 ) as { maps: Record<string, any> };
 
-const repositoryRoot = fileURLToPath(new URL('../..', import.meta.url));
+const mapsDir = fileURLToPath(new URL('../assets/maps/', import.meta.url));
 
 type JsonObject = Record<string, any>;
 
@@ -198,7 +198,7 @@ describe('map files', () => {
   for (const [name, expected] of Object.entries(mapsFixture.maps)) {
     it(`${name} matches fixture load/roundtrip behavior`, () => {
       const raw = JSON.parse(
-        readFileSync(resolve(repositoryRoot, 'maps', name), 'utf8'),
+        readFileSync(resolve(mapsDir, name), 'utf8'),
       ) as JsonObject;
       expect(Object.keys(raw).sort()).toEqual(expected.source_keys);
       expect({

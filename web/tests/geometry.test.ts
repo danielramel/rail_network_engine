@@ -78,7 +78,7 @@ interface GeometryFixture {
 
 const fixture = JSON.parse(
   readFileSync(
-    fileURLToPath(new URL('../../MIGRATION/fixtures/geometry.json', import.meta.url)),
+    fileURLToPath(new URL('../fixtures/geometry.json', import.meta.url)),
     'utf8',
   ),
 ) as GeometryFixture;

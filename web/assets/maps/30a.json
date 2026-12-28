@@ -1,0 +1,555 @@
+{
+    "graph": {
+        "directed": false,
+        "multigraph": false,
+        "graph": {},
+        "nodes": [],
+        "edges": []
+    },
+    "station_repository": {
+        "next_id": 25,
+        "stations": [
+            {
+                "id": 1,
+                "name": "Budapest - D\u00e9li",
+                "node": {
+                    "x": -28,
+                    "y": -6,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 2,
+                "name": "Budapest - Kelenf\u00f6ld",
+                "node": {
+                    "x": -19,
+                    "y": -6,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 3,
+                "name": "K\u0151b\u00e1nya-Kispest",
+                "node": {
+                    "x": -34,
+                    "y": -8,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 4,
+                "name": "Ferencv\u00e1ros",
+                "node": {
+                    "x": -26,
+                    "y": -8,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 5,
+                "name": "Albertfalva",
+                "node": {
+                    "x": -11,
+                    "y": -6,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 6,
+                "name": "Budafok",
+                "node": {
+                    "x": -4,
+                    "y": -7,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 7,
+                "name": "Kast\u00e9lypark",
+                "node": {
+                    "x": 6,
+                    "y": -6,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 8,
+                "name": "Budat\u00e9t\u00e9ny",
+                "node": {
+                    "x": 3,
+                    "y": -8,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 9,
+                "name": "Barosstelep",
+                "node": {
+                    "x": 11,
+                    "y": -8,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 10,
+                "name": "\u00c9rdliget",
+                "node": {
+                    "x": 20,
+                    "y": -8,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 11,
+                "name": "\u00c9rd fels\u0151",
+                "node": {
+                    "x": 28,
+                    "y": -8,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 12,
+                "name": "T\u00e1rnok",
+                "node": {
+                    "x": 36,
+                    "y": -7,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 13,
+                "name": "T\u00e9t\u00e9nyliget",
+                "node": {
+                    "x": 15,
+                    "y": -6,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 14,
+                "name": "\u00c9rd als\u00f3",
+                "node": {
+                    "x": 24,
+                    "y": -6,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 15,
+                "name": "Martonv\u00e1s\u00e1r",
+                "node": {
+                    "x": 44,
+                    "y": -6,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 16,
+                "name": "Baracska",
+                "node": {
+                    "x": 53,
+                    "y": -6,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 17,
+                "name": "Pettend",
+                "node": {
+                    "x": 62,
+                    "y": -6,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 18,
+                "name": "K\u00e1poln\u00e1sny\u00e9k",
+                "node": {
+                    "x": 71,
+                    "y": -6,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 19,
+                "name": "Velence",
+                "node": {
+                    "x": 79,
+                    "y": -6,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 20,
+                "name": "Velencef\u00fcrd\u0151",
+                "node": {
+                    "x": 87,
+                    "y": -6,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 21,
+                "name": "G\u00e1rdony",
+                "node": {
+                    "x": 96,
+                    "y": -6,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 22,
+                "name": "Ag\u00e1rd",
+                "node": {
+                    "x": 105,
+                    "y": -6,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 23,
+                "name": "Dinny\u00e9s",
+                "node": {
+                    "x": 113,
+                    "y": -6,
+                    "level": 0
+                },
+                "platforms": []
+            },
+            {
+                "id": 24,
+                "name": "Sz\u00e9kesfeh\u00e9rv\u00e1r",
+                "node": {
+                    "x": 122,
+                    "y": -6,
+                    "level": 0
+                },
+                "platforms": []
+            }
+        ]
+    },
+    "signal_repository": [],
+    "timetable_repository": [
+        {
+            "code": "Z30A",
+            "color": "YELLOW",
+            "first_train": 340,
+            "last_train": 1180,
+            "frequency": 60,
+            "stops": [
+                {
+                    "id": 1,
+                    "travel_time": null,
+                    "stop_time": null
+                },
+                {
+                    "id": 2,
+                    "travel_time": 6,
+                    "stop_time": 1
+                },
+                {
+                    "id": 14,
+                    "travel_time": 10,
+                    "stop_time": 0
+                },
+                {
+                    "id": 12,
+                    "travel_time": 3,
+                    "stop_time": 1
+                },
+                {
+                    "id": 15,
+                    "travel_time": 7,
+                    "stop_time": null
+                }
+            ]
+        },
+        {
+            "code": "S36A",
+            "color": "BLUE",
+            "first_train": 380,
+            "last_train": 360,
+            "frequency": 60,
+            "stops": [
+                {
+                    "id": 2,
+                    "travel_time": null,
+                    "stop_time": null
+                },
+                {
+                    "id": 5,
+                    "travel_time": 3,
+                    "stop_time": 0
+                },
+                {
+                    "id": 6,
+                    "travel_time": 2,
+                    "stop_time": 0
+                },
+                {
+                    "id": 7,
+                    "travel_time": 4,
+                    "stop_time": 0
+                },
+                {
+                    "id": 13,
+                    "travel_time": 3,
+                    "stop_time": 0
+                },
+                {
+                    "id": 14,
+                    "travel_time": 3,
+                    "stop_time": 0
+                },
+                {
+                    "id": 12,
+                    "travel_time": 4,
+                    "stop_time": null
+                }
+            ]
+        },
+        {
+            "code": "Z30AF",
+            "color": "YELLOW",
+            "first_train": 310,
+            "last_train": 1270,
+            "frequency": 60,
+            "stops": [
+                {
+                    "id": 1,
+                    "travel_time": null,
+                    "stop_time": null
+                },
+                {
+                    "id": 2,
+                    "travel_time": 6,
+                    "stop_time": 1
+                },
+                {
+                    "id": 14,
+                    "travel_time": 10,
+                    "stop_time": 0
+                },
+                {
+                    "id": 12,
+                    "travel_time": 3,
+                    "stop_time": 1
+                },
+                {
+                    "id": 15,
+                    "travel_time": 6,
+                    "stop_time": 0
+                },
+                {
+                    "id": 16,
+                    "travel_time": 3,
+                    "stop_time": 0
+                },
+                {
+                    "id": 17,
+                    "travel_time": 3,
+                    "stop_time": 0
+                },
+                {
+                    "id": 18,
+                    "travel_time": 3,
+                    "stop_time": 0
+                },
+                {
+                    "id": 19,
+                    "travel_time": 2,
+                    "stop_time": 0
+                },
+                {
+                    "id": 20,
+                    "travel_time": 2,
+                    "stop_time": 0
+                },
+                {
+                    "id": 21,
+                    "travel_time": 3,
+                    "stop_time": 0
+                },
+                {
+                    "id": 22,
+                    "travel_time": 2,
+                    "stop_time": 0
+                },
+                {
+                    "id": 23,
+                    "travel_time": 3,
+                    "stop_time": 0
+                },
+                {
+                    "id": 24,
+                    "travel_time": 11,
+                    "stop_time": null
+                }
+            ]
+        },
+        {
+            "code": "G43A",
+            "color": "GREEN",
+            "first_train": 327,
+            "last_train": 1280,
+            "frequency": 60,
+            "stops": [
+                {
+                    "id": 3,
+                    "travel_time": null,
+                    "stop_time": null
+                },
+                {
+                    "id": 4,
+                    "travel_time": 8,
+                    "stop_time": 0
+                },
+                {
+                    "id": 2,
+                    "travel_time": 7,
+                    "stop_time": 3
+                },
+                {
+                    "id": 6,
+                    "travel_time": 5,
+                    "stop_time": 0
+                },
+                {
+                    "id": 8,
+                    "travel_time": 3,
+                    "stop_time": 0
+                },
+                {
+                    "id": 9,
+                    "travel_time": 2,
+                    "stop_time": 0
+                },
+                {
+                    "id": 10,
+                    "travel_time": 3,
+                    "stop_time": 0
+                },
+                {
+                    "id": 11,
+                    "travel_time": 2,
+                    "stop_time": 0
+                },
+                {
+                    "id": 12,
+                    "travel_time": 4,
+                    "stop_time": 1
+                },
+                {
+                    "id": 15,
+                    "travel_time": 6,
+                    "stop_time": 0
+                },
+                {
+                    "id": 16,
+                    "travel_time": 3,
+                    "stop_time": 0
+                },
+                {
+                    "id": 18,
+                    "travel_time": 5,
+                    "stop_time": 0
+                },
+                {
+                    "id": 19,
+                    "travel_time": 2,
+                    "stop_time": 0
+                },
+                {
+                    "id": 21,
+                    "travel_time": 4,
+                    "stop_time": 0
+                },
+                {
+                    "id": 22,
+                    "travel_time": 2,
+                    "stop_time": 0
+                },
+                {
+                    "id": 24,
+                    "travel_time": 12,
+                    "stop_time": null
+                }
+            ]
+        },
+        {
+            "code": "ICA1",
+            "color": "RED",
+            "first_train": 300,
+            "last_train": 1260,
+            "frequency": 30,
+            "stops": [
+                {
+                    "id": 1,
+                    "travel_time": null,
+                    "stop_time": null
+                },
+                {
+                    "id": 2,
+                    "travel_time": 6,
+                    "stop_time": 1
+                },
+                {
+                    "id": 24,
+                    "travel_time": 38,
+                    "stop_time": null
+                }
+            ]
+        },
+        {
+            "code": "ICA2",
+            "color": "RED",
+            "first_train": 305,
+            "last_train": 1295,
+            "frequency": 30,
+            "stops": [
+                {
+                    "id": 1,
+                    "travel_time": null,
+                    "stop_time": null
+                },
+                {
+                    "id": 2,
+                    "travel_time": 6,
+                    "stop_time": 1
+                },
+                {
+                    "id": 24,
+                    "travel_time": 38,
+                    "stop_time": null
+                }
+            ]
+        }
+    ],
+    "train_repository": {
+        "trains": [],
+        "next_id": 0
+    }
+}

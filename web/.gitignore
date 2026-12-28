@@ -2,3 +2,7 @@ node_modules/
 dist/
 public/maps/
 public/icons/
+# Keep standalone source assets tracked even when nested in the Python repo,
+# whose root .gitignore ignores any directory named maps/.
+!assets/maps/
+!assets/maps/**

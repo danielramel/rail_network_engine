@@ -22,7 +22,7 @@ import {
 const fixture = JSON.parse(
   readFileSync(
     fileURLToPath(
-      new URL('../../MIGRATION/fixtures/operations.json', import.meta.url),
+      new URL('../fixtures/operations.json', import.meta.url),
     ),
     'utf8',
   ),

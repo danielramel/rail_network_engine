@@ -4,9 +4,9 @@ import { fileURLToPath } from 'node:url';
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const webDir = resolve(scriptDir, '..');
-const repoRoot = resolve(webDir, '..');
-const mapsDir = join(repoRoot, 'maps');
-const iconsDir = join(repoRoot, 'src', 'assets', 'icons');
+const assetsDir = join(webDir, 'assets');
+const mapsDir = join(assetsDir, 'maps');
+const iconsDir = join(assetsDir, 'icons');
 const publicDir = join(webDir, 'public');
 const publicMapsDir = join(publicDir, 'maps');
 const publicIconsDir = join(publicDir, 'icons');

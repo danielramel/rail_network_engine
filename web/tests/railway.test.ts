@@ -15,7 +15,7 @@ import { RailwaySystem, type RailwaySystemData } from '../src/core/models/railwa
 
 const fixture = JSON.parse(
   readFileSync(
-    fileURLToPath(new URL('../../MIGRATION/fixtures/operations.json', import.meta.url)),
+    fileURLToPath(new URL('../fixtures/operations.json', import.meta.url)),
     'utf8',
   ),
 ) as any;

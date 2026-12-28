@@ -10,7 +10,7 @@ import { RailwaySystem } from '../src/core/models/railway/railway_system';
 
 const fixture = JSON.parse(
   readFileSync(
-    fileURLToPath(new URL('../../MIGRATION/fixtures/operations.json', import.meta.url)),
+    fileURLToPath(new URL('../fixtures/operations.json', import.meta.url)),
     'utf8',
   ),
 ) as any;

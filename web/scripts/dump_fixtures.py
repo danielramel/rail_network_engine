@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Generate deterministic golden fixtures from the Python reference implementation.
 
-Run from anywhere:
-    .venv/bin/python MIGRATION/scripts/dump_fixtures.py
+Run from the repository root:
+    .venv/bin/python web/scripts/dump_fixtures.py
 
-The Python `src/` tree is the source of truth until the TypeScript port reaches
-parity. Fixtures are written to MIGRATION/fixtures/ and consumed by Vitest.
+The Python `src/` tree is the reference implementation. Fixtures are written to
+web/fixtures/ and consumed by Vitest.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
-FIXTURES_DIR = ROOT / "MIGRATION" / "fixtures"
+FIXTURES_DIR = ROOT / "web" / "fixtures"
 
 from core.config.color import Color
 from core.config.config import Config
@@ -611,7 +611,7 @@ def build_maps_fixture() -> dict:
 def build_interaction_fixture() -> dict:
     result: dict = {}
 
-    # Camera math (no pygame import)
+    # Camera math (desktop-UI-independent reference logic)
     camera = Camera(Position(10, 10), 1600, 900)
     camera_snapshot = {
         "initial": {

@@ -7,8 +7,10 @@ runtime graph or desktop UI dependencies.
 ## Requirements
 
 - Node.js 20+ and npm
-- Repository checkout including the reference `maps/` directory and
-  `src/assets/icons/` (assets are copied from the repo root at build/dev/test time)
+
+Everything needed to install, develop, test and build the app lives inside
+`web/` (maps and icons in `web/assets/`, test fixtures in `web/fixtures/`); no
+files from the parent Python repository are required.
 
 All commands below are run from `web/`.
 
@@ -26,11 +28,11 @@ npm run dev
 ```
 
 `predev` runs `node scripts/sync_assets.mjs` first. The script copies
-`../maps/*.json` and `../src/assets/icons/**` into `web/public/` and generates
+`assets/maps/*.json` and `assets/icons/**` into `web/public/` and generates
 `web/public/maps/index.json`, the manifest consumed by the home screen
 (`{ name, title, url }`, sorted by name with URL-encoded map filenames).
 Generated copies (`public/maps/`, `public/icons/`) and `dist/` are gitignored;
-the repository-root `maps/` files remain the source of truth.
+the files in `web/assets/` remain the source of truth for this standalone app.
 
 Run `npm run sync-assets` explicitly whenever maps or icons change while a dev
 server is already running.
@@ -44,8 +46,9 @@ npm run build
 ```
 
 - `pretest` also syncs assets. Vitest runs against the golden fixtures in
-  `../MIGRATION/fixtures/` (all five fixture documents are consumed, including
+  `web/fixtures/` (all five fixture documents are consumed, including
   `web/tests/parity.test.ts` for cross-fixture and stack-invariant checks).
+  These files are a self-contained snapshot of the Python-generated fixtures.
 - `npm run check` runs `svelte-check` with the strict TypeScript config.
 - `npm run build` emits the static site into `web/dist/`.
 
@@ -69,22 +72,22 @@ deployment, update the Vite `base` plus the asset/manifest URLs accordingly.
 
 ## Known legacy map
 
-`maps/Krakow.json` uses the old `schedule_repository` format and fails to load
-in the Python reference (expected `TypeError`: `string indices must be
+`assets/maps/Krakow.json` uses the old `schedule_repository` format and fails
+to load in the Python reference (expected `TypeError`: `string indices must be
 integers, not 'str'`). This behavior is recorded as `load_ok: false` in
-`../MIGRATION/fixtures/maps.json`; the web app intentionally does not add
-support for that legacy format. Selecting it shows the load-error notice.
+`web/fixtures/maps.json`; the web app intentionally does not add support for
+that legacy format. Selecting it shows the load-error notice.
 
 ## Python reference cross-check
 
-The round-trip fixtures in `web/tests/maps.test.ts` verify that every valid map
-loads in the web port and saves to the canonical document shape expected by
-the reference. In addition, the web save path was cross-checked manually against
-the Python reference: all 10 loadable maps were loaded in the web app,
+The round-trip tests in `web/tests/maps.test.ts` verify that every valid map in
+`web/assets/maps/` loads in the web port and saves to the canonical document
+shape expected by the reference. In the original repository, the web save path
+was also cross-checked manually against the Python reference: all 10 loadable maps were loaded in the web app,
 serialized with `serialize_railway()`, and each resulting JSON document was
 loaded with `RailwaySystem.replace_from_dict()` in the reference (which mutates
 its input dict, so pass a deep copy). After `normalize_saved()` from
-`MIGRATION/scripts/dump_fixtures.py`, every Python reload was semantically
+`web/scripts/dump_fixtures.py`, every Python reload was semantically
 equal to loading the original map directly. Note that JSON integer `25` and
 Python float `25.0` compare equal in Python and only differ in textual
 representation for `_path_distance`.
