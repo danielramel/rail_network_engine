@@ -4,7 +4,7 @@
 
 - [x] 00-python-fixtures.md
 - [x] 01-scaffold.md
-- [ ] 02-geometry-config-camera.md
+- [x] 02-geometry-config-camera.md
 - [ ] 03-models-graph-repositories.md
 - [ ] 04-services-train-railway.md
 - [ ] 05-states-events-targets-controllers.md
@@ -15,7 +15,7 @@
 
 ## Current phase
 
-`02-geometry-config-camera.md`
+`03-models-graph-repositories.md`
 
 ## Decisions
 
@@ -33,3 +33,4 @@
 
 - 00 fixtures: generated `geometry.json`, `config.json`, `operations.json`, `maps.json`, `interaction.json` via `MIGRATION/scripts/dump_fixtures.py`; verified byte-identical on rerun.
 - 01 scaffold: completed Vite + Svelte 5 + TS strict + Vitest scaffold, `web/scripts/sync_assets.mjs` (11 maps + recursive icons + manifest), fixed 1600x900 DPR-aware canvas shell, and scaffold asset tests; `npm install`, `sync-assets`, `test`, `check`, and `build` all pass.
+- 02 geometry/config/camera: ported `pyRound`/stable keys, Config, Color, `color_from_speed`, EdgeAction, Rail, Position/Node/Edge/Direction/Pose, and Camera; geometry/config/camera fixture suites (20 tests) pass; `npm run check` and `npm run build` pass. `config.json` `time_control_modes` belongs to `TimeControlMode` in `simulation_state.py` (phase 05).
