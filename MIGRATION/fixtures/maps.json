@@ -1,0 +1,618 @@
+{
+  "maps": {
+    "142 felújított.json": {
+      "file": "142 felújított.json",
+      "load_ok": true,
+      "reload_ok": true,
+      "reload_summary_matches": true,
+      "save_key_count": 5,
+      "saved_sha256": "0c14149f38f835bff1b2abb61b2993e1f0737b23d370917caba7a873180ec5ef",
+      "source_counts": {
+        "edges": 596,
+        "nodes": 567,
+        "signals": 131,
+        "timetables": 8,
+        "trains": 8
+      },
+      "source_keys": [
+        "graph",
+        "signal_repository",
+        "station_repository",
+        "timetable_repository",
+        "train_repository"
+      ],
+      "summary": {
+        "edge_length_sum": 57700,
+        "edge_speed_sum": 49880,
+        "edges": 596,
+        "graph_middle": {
+          "x": 3.271604938271605,
+          "y": 9.74779541446208
+        },
+        "is_saved": true,
+        "junctions_count": 54,
+        "nodes": 567,
+        "signals": 131,
+        "station_names": [
+          "Kőbánya-Kispest",
+          "Kispest",
+          "Pestszentimre Felső",
+          "Pestszentimre",
+          "Gyál felső",
+          "Felsőpakony",
+          "Ócsa",
+          "Gyál"
+        ],
+        "stations": 8,
+        "timetable_codes": [
+          "Z21",
+          "Z21E",
+          "BZ21E",
+          "BZ21",
+          "S21",
+          "S21E",
+          "BS21E",
+          "BS21"
+        ],
+        "timetables": 8,
+        "train_ids": [
+          8,
+          9,
+          10,
+          11,
+          15,
+          16,
+          17,
+          18
+        ],
+        "trains": 8
+      }
+    },
+    "142.json": {
+      "file": "142.json",
+      "load_ok": true,
+      "reload_ok": true,
+      "reload_summary_matches": true,
+      "save_key_count": 5,
+      "saved_sha256": "2df77e73d25cb931490c41a253e9f2f7a2ca6e027e2a7a60159a623efeb516cf",
+      "source_counts": {
+        "edges": 483,
+        "nodes": 462,
+        "signals": 74,
+        "timetables": 3,
+        "trains": 6
+      },
+      "source_keys": [
+        "graph",
+        "signal_repository",
+        "station_repository",
+        "timetable_repository",
+        "train_repository"
+      ],
+      "summary": {
+        "edge_length_sum": 38100,
+        "edge_speed_sum": 28240,
+        "edges": 483,
+        "graph_middle": {
+          "x": 4.93073593073593,
+          "y": 7.883116883116883
+        },
+        "is_saved": true,
+        "junctions_count": 43,
+        "nodes": 462,
+        "signals": 74,
+        "station_names": [
+          "Kőbánya-Kispest",
+          "Kispest",
+          "Pestszentimre Felső",
+          "Pestszentimre",
+          "Gyál felső",
+          "Gyál",
+          "Felsőpakony",
+          "Ócsa"
+        ],
+        "stations": 8,
+        "timetable_codes": [
+          "S21A",
+          "S211B",
+          "S21B"
+        ],
+        "timetables": 3,
+        "train_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "trains": 6
+      }
+    },
+    "30.json": {
+      "file": "30.json",
+      "load_ok": true,
+      "reload_ok": true,
+      "reload_summary_matches": true,
+      "save_key_count": 5,
+      "saved_sha256": "26d62f5a73d1059117a8126d9e44b69286a6520f177a45f0098bfdb7276357ea",
+      "source_counts": {
+        "edges": 967,
+        "nodes": 939,
+        "signals": 185,
+        "timetables": 4,
+        "trains": 10
+      },
+      "source_keys": [
+        "graph",
+        "signal_repository",
+        "station_repository",
+        "timetable_repository",
+        "train_repository"
+      ],
+      "summary": {
+        "edge_length_sum": 115850,
+        "edge_speed_sum": 89020,
+        "edges": 967,
+        "graph_middle": {
+          "x": -28.502662406815762,
+          "y": -20.270500532481364
+        },
+        "is_saved": true,
+        "junctions_count": 67,
+        "nodes": 939,
+        "signals": 185,
+        "station_names": [
+          "Szabadbattyán",
+          "Kiscséripuszta",
+          "Lepsény",
+          "Aliga",
+          "Világos",
+          "Szabadisóstó",
+          "Szabadifürdő",
+          "Siófok",
+          "Zamárdi felső",
+          "Széplak alsó",
+          "Széplak felső",
+          "Zamárdi",
+          "Szántód-Kőrőshegy",
+          "Balatonföldvár",
+          "Szárszó",
+          "Szemes",
+          "Lelle felső",
+          "Lelle",
+          "Boglár",
+          "Fonyódliget",
+          "Fonyód"
+        ],
+        "stations": 21,
+        "timetable_codes": [
+          "Déli-Parti IR",
+          "Déli-Parti IR 2",
+          "Balaton IC",
+          "Balaton IC 2"
+        ],
+        "timetables": 4,
+        "train_ids": [
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17
+        ],
+        "trains": 10
+      }
+    },
+    "30a.json": {
+      "file": "30a.json",
+      "load_ok": true,
+      "reload_ok": true,
+      "reload_summary_matches": true,
+      "save_key_count": 5,
+      "saved_sha256": "4d6d1160a6bac212c4be7e65571fe4c6f0769d9a1d967f3d7928140ce38fdc26",
+      "source_counts": {
+        "edges": 0,
+        "nodes": 0,
+        "signals": 0,
+        "timetables": 6,
+        "trains": 0
+      },
+      "source_keys": [
+        "graph",
+        "signal_repository",
+        "station_repository",
+        "timetable_repository",
+        "train_repository"
+      ],
+      "summary": {
+        "edge_length_sum": 0,
+        "edge_speed_sum": 0,
+        "edges": 0,
+        "graph_middle": {
+          "x": 0,
+          "y": 0
+        },
+        "is_saved": true,
+        "junctions_count": 0,
+        "nodes": 0,
+        "signals": 0,
+        "station_names": [
+          "Budapest - Déli",
+          "Budapest - Kelenföld",
+          "Kőbánya-Kispest",
+          "Ferencváros",
+          "Albertfalva",
+          "Budafok",
+          "Kastélypark",
+          "Budatétény",
+          "Barosstelep",
+          "Érdliget",
+          "Érd felső",
+          "Tárnok",
+          "Tétényliget",
+          "Érd alsó",
+          "Martonvásár",
+          "Baracska",
+          "Pettend",
+          "Kápolnásnyék",
+          "Velence",
+          "Velencefürdő",
+          "Gárdony",
+          "Agárd",
+          "Dinnyés",
+          "Székesfehérvár"
+        ],
+        "stations": 24,
+        "timetable_codes": [
+          "Z30A",
+          "S36A",
+          "Z30AF",
+          "G43A",
+          "ICA1",
+          "ICA2"
+        ],
+        "timetables": 6,
+        "train_ids": [],
+        "trains": 0
+      }
+    },
+    "Budapest-Esztergom.json": {
+      "file": "Budapest-Esztergom.json",
+      "load_ok": true,
+      "reload_ok": true,
+      "reload_summary_matches": true,
+      "save_key_count": 5,
+      "saved_sha256": "f867d4fe254ec4a59adb52b7b7bf9beae40f76a18e73ae35e7c35bc66aba18cf",
+      "source_counts": {
+        "edges": 613,
+        "nodes": 595,
+        "signals": 86,
+        "timetables": 2,
+        "trains": 9
+      },
+      "source_keys": [
+        "graph",
+        "signal_repository",
+        "station_repository",
+        "timetable_repository",
+        "train_repository"
+      ],
+      "summary": {
+        "edge_length_sum": 55400,
+        "edge_speed_sum": 44240,
+        "edges": 613,
+        "graph_middle": {
+          "x": 19.421848739495797,
+          "y": 2.7512605042016807
+        },
+        "is_saved": true,
+        "junctions_count": 49,
+        "nodes": 595,
+        "signals": 86,
+        "station_names": [
+          "Budapest - Nyugati",
+          "vasútmúzeum",
+          "angyalföld",
+          "újpest",
+          "aquincum",
+          "rákosrendező",
+          "Vasútmúzeum",
+          "Rákosrendező",
+          "Újpest",
+          "Angyalföld",
+          "Aquincum",
+          "Úbuda",
+          "Aranyvölgy",
+          "Üröm",
+          "Solymár",
+          "Szélhegy",
+          "Vörösvárbánya",
+          "Pilisvörösvár",
+          "Szabadságliget",
+          "Klotildliget",
+          "Klotildliget",
+          "Piliscsaba",
+          "Magnoldavölgy",
+          "Pilisjászfalu",
+          "Piliscsév",
+          "Leányvár",
+          "Dorog",
+          "Esztergom-Kertváros",
+          "Esztergom"
+        ],
+        "stations": 29,
+        "timetable_codes": [
+          "Z72",
+          "S72"
+        ],
+        "timetables": 2,
+        "train_ids": [
+          4,
+          5,
+          6,
+          8,
+          10,
+          11,
+          12,
+          13,
+          18
+        ],
+        "trains": 9
+      }
+    },
+    "Duna-alagút.json": {
+      "file": "Duna-alagút.json",
+      "load_ok": true,
+      "reload_ok": true,
+      "reload_summary_matches": true,
+      "save_key_count": 5,
+      "saved_sha256": "b2216f04cb9af5e7fe851b7263660c11f92c0e3e6db384bc6a7512191c062de7",
+      "source_counts": {
+        "edges": 117,
+        "nodes": 121,
+        "signals": 2,
+        "timetables": 0,
+        "trains": 0
+      },
+      "source_keys": [
+        "graph",
+        "signal_repository",
+        "station_repository",
+        "timetable_repository",
+        "train_repository"
+      ],
+      "summary": {
+        "edge_length_sum": 10350,
+        "edge_speed_sum": 10400,
+        "edges": 117,
+        "graph_middle": {
+          "x": 12.24793388429752,
+          "y": -0.008264462809917356
+        },
+        "is_saved": true,
+        "junctions_count": 4,
+        "nodes": 121,
+        "signals": 2,
+        "station_names": [
+          "Nyugati"
+        ],
+        "stations": 1,
+        "timetable_codes": [],
+        "timetables": 0,
+        "train_ids": [],
+        "trains": 0
+      }
+    },
+    "Karlsruhe.json": {
+      "file": "Karlsruhe.json",
+      "load_ok": true,
+      "reload_ok": true,
+      "reload_summary_matches": true,
+      "save_key_count": 5,
+      "saved_sha256": "a5f25426f2324eec45afbfc5694e53c3c36c793cdae2ee0b153a18bdb0007944",
+      "source_counts": {
+        "edges": 643,
+        "nodes": 645,
+        "signals": 5,
+        "timetables": 1,
+        "trains": 4
+      },
+      "source_keys": [
+        "graph",
+        "signal_repository",
+        "station_repository",
+        "timetable_repository",
+        "train_repository"
+      ],
+      "summary": {
+        "edge_length_sum": 48350,
+        "edge_speed_sum": 86770,
+        "edges": 643,
+        "graph_middle": {
+          "x": -0.6186046511627907,
+          "y": 18.844961240310077
+        },
+        "is_saved": true,
+        "junctions_count": 8,
+        "nodes": 645,
+        "signals": 5,
+        "station_names": [
+          "Europaplatz",
+          "Europaplatz II",
+          "Marktplatz",
+          "ECE",
+          "Hauptbahnhof",
+          "Stuttgart"
+        ],
+        "stations": 6,
+        "timetable_codes": [
+          "ICE2211"
+        ],
+        "timetables": 1,
+        "train_ids": [
+          1,
+          2,
+          5,
+          6
+        ],
+        "trains": 4
+      }
+    },
+    "Krakow.json": {
+      "error": {
+        "error": "string indices must be integers, not 'str'",
+        "error_type": "TypeError",
+        "ok": false
+      },
+      "file": "Krakow.json",
+      "load_ok": false,
+      "source_counts": {
+        "edges": 222,
+        "nodes": 220,
+        "signals": 36,
+        "timetables": 0,
+        "trains": 0
+      },
+      "source_keys": [
+        "graph",
+        "schedule_repository",
+        "signal_repository",
+        "station_repository"
+      ]
+    },
+    "kelenfold 2.json": {
+      "file": "kelenfold 2.json",
+      "load_ok": true,
+      "reload_ok": true,
+      "reload_summary_matches": true,
+      "save_key_count": 5,
+      "saved_sha256": "819f303c230309117094a067ffa25cfbd87ff393e87c1b4649561090bde4a157",
+      "source_counts": {
+        "edges": 336,
+        "nodes": 350,
+        "signals": 0,
+        "timetables": 0,
+        "trains": 0
+      },
+      "source_keys": [
+        "graph",
+        "signal_repository",
+        "station_repository",
+        "timetable_repository",
+        "train_repository"
+      ],
+      "summary": {
+        "edge_length_sum": 16800,
+        "edge_speed_sum": 26880,
+        "edges": 336,
+        "graph_middle": {
+          "x": 2.0,
+          "y": -5.5
+        },
+        "is_saved": true,
+        "junctions_count": 0,
+        "nodes": 350,
+        "signals": 0,
+        "station_names": [],
+        "stations": 0,
+        "timetable_codes": [],
+        "timetables": 0,
+        "train_ids": [],
+        "trains": 0
+      }
+    },
+    "kelenfold.json": {
+      "file": "kelenfold.json",
+      "load_ok": true,
+      "reload_ok": true,
+      "reload_summary_matches": true,
+      "save_key_count": 5,
+      "saved_sha256": "11a4639494d961a94c24f89c4a5b411d442f1fd00f9dbf8ef22d32b95d9fd226",
+      "source_counts": {
+        "edges": 146,
+        "nodes": 151,
+        "signals": 0,
+        "timetables": 0,
+        "trains": 0
+      },
+      "source_keys": [
+        "graph",
+        "signal_repository",
+        "station_repository",
+        "timetable_repository",
+        "train_repository"
+      ],
+      "summary": {
+        "edge_length_sum": 7300,
+        "edge_speed_sum": 11680,
+        "edges": 146,
+        "graph_middle": {
+          "x": -5.456953642384106,
+          "y": 1.7483443708609272
+        },
+        "is_saved": true,
+        "junctions_count": 5,
+        "nodes": 151,
+        "signals": 0,
+        "station_names": [],
+        "stations": 0,
+        "timetable_codes": [],
+        "timetables": 0,
+        "train_ids": [],
+        "trains": 0
+      }
+    },
+    "repter.json": {
+      "file": "repter.json",
+      "load_ok": true,
+      "reload_ok": true,
+      "reload_summary_matches": true,
+      "save_key_count": 5,
+      "saved_sha256": "afecdc66ec5eab13beea7285a43dd7ba855920e6ab5e479fb809fd0dab95d3cc",
+      "source_counts": {
+        "edges": 414,
+        "nodes": 392,
+        "signals": 0,
+        "timetables": 0,
+        "trains": 0
+      },
+      "source_keys": [
+        "graph",
+        "signal_repository",
+        "station_repository",
+        "timetable_repository",
+        "train_repository"
+      ],
+      "summary": {
+        "edge_length_sum": 32400,
+        "edge_speed_sum": 33040,
+        "edges": 414,
+        "graph_middle": {
+          "x": 25.9234693877551,
+          "y": -1.0637755102040816
+        },
+        "is_saved": true,
+        "junctions_count": 41,
+        "nodes": 392,
+        "signals": 0,
+        "station_names": [
+          "Kőbánya-Kispest",
+          "Pestszentlőrinc",
+          "Szemeretelep",
+          "Ferihegy",
+          "Vecsés"
+        ],
+        "stations": 5,
+        "timetable_codes": [],
+        "timetables": 0,
+        "train_ids": [],
+        "trains": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "camera": {
+    "after_drag_update": {
+      "x": 1361.5,
+      "y": 753.0
+    },
+    "after_reset": {
+      "is_reset": true,
+      "scale": 0.4,
+      "x": 1600.0,
+      "y": 725.0
+    },
+    "after_zoom_in": {
+      "scale": 0.5,
+      "x": 1200.0,
+      "y": 500.0
+    },
+    "after_zoom_out": {
+      "scale": 0.4,
+      "x": 1261.5,
+      "y": 728.0
+    },
+    "factor_5": 2.0,
+    "initial": {
+      "reset_x": 1600.0,
+      "reset_y": 725.0,
+      "scale": 0.4,
+      "x": 1600.0,
+      "y": 725.0
+    },
+    "screen_to_world_400_300": {
+      "x": -15.0,
+      "y": 0.625
+    },
+    "stop_drag_far": true,
+    "stop_drag_near": true,
+    "world_to_screen_10_10": {
+      "x": 800.0,
+      "y": 450.0
+    },
+    "world_to_screen_11_12": {
+      "x": 816.0,
+      "y": 482.0
+    }
+  },
+  "signal_target": {
+    "add_at_2": {
+      "kind": "ADD",
+      "message": null,
+      "pose": {
+        "direction": {
+          "x": 1,
+          "y": 0
+        },
+        "node": {
+          "level": 0,
+          "x": 2,
+          "y": 0
+        }
+      }
+    },
+    "invalid_no_track": {
+      "kind": "INVALID",
+      "message": "No track at this position!",
+      "pose": {
+        "direction": {
+          "x": 1,
+          "y": 0
+        },
+        "node": {
+          "level": 0,
+          "x": 2,
+          "y": 2
+        }
+      }
+    },
+    "toggle_at_4": {
+      "kind": "TOGGLE",
+      "message": null,
+      "pose": {
+        "direction": {
+          "x": -1,
+          "y": 0
+        },
+        "node": {
+          "level": 0,
+          "x": 4,
+          "y": 0
+        }
+      }
+    }
+  },
+  "simulation_target": {
+    "node_at_2_2": {
+      "kind": "NODE",
+      "node": {
+        "level": 0,
+        "x": 2,
+        "y": 0
+      },
+      "signal": null,
+      "train_id": null
+    },
+    "none_far": {
+      "kind": "NONE",
+      "node": {
+        "level": 0,
+        "x": 100,
+        "y": 100
+      },
+      "signal": null,
+      "train_id": null
+    },
+    "out_of_bounds": {
+      "kind": "OUT_OF_BOUNDS",
+      "node": null,
+      "signal": null,
+      "train_id": null
+    },
+    "signal_at_4_0": {
+      "kind": "SIGNAL",
+      "node": null,
+      "signal": {
+        "direction": {
+          "x": 1,
+          "y": 0
+        },
+        "node": {
+          "level": 0,
+          "x": 4,
+          "y": 0
+        }
+      },
+      "train_id": null
+    }
+  },
+  "track_target": {
+    "anchor_none": {
+      "anchor": {
+        "direction": {
+          "x": 0,
+          "y": 0
+        },
+        "node": {
+          "level": 0,
+          "x": 2,
+          "y": 0
+        }
+      },
+      "kind": "ANCHOR",
+      "node": {
+        "level": 0,
+        "x": 2,
+        "y": 0
+      }
+    },
+    "anchor_same": {
+      "kind": "ANCHOR_SAME",
+      "node": {
+        "level": 0,
+        "x": 0,
+        "y": 0
+      }
+    },
+    "path": {
+      "found_path": [
+        {
+          "level": 0,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "level": 0,
+          "x": 1,
+          "y": 0
+        },
+        {
+          "level": 0,
+          "x": 2,
+          "y": 0
+        },
+        {
+          "level": 0,
+          "x": 3,
+          "y": 0
+        }
+      ],
+      "kind": "PATH",
+      "node": {
+        "level": 0,
+        "x": 3,
+        "y": 0
+      }
+    }
+  }
+}

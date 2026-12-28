@@ -1,0 +1,2662 @@
+{
+  "graph_service": {
+    "closest_edge_at_10_10": {
+      "ok": true,
+      "value": null
+    },
+    "closest_edge_at_1_2": {
+      "ok": true,
+      "value": {
+        "a": {
+          "level": 0,
+          "x": 1,
+          "y": 0
+        },
+        "b": {
+          "level": 0,
+          "x": 2,
+          "y": 0
+        }
+      }
+    },
+    "edge_count": 8,
+    "graph_middle": {
+      "x": 3.111111111111111,
+      "y": 0.3333333333333333
+    },
+    "is_curve": {
+      "0,0,0": false,
+      "1,0,0": false,
+      "2,0,0": false,
+      "2,1,0": false,
+      "3,0,0": false,
+      "4,0,0": false,
+      "5,0,0": true,
+      "5,1,0": true,
+      "6,1,0": false
+    },
+    "is_tunnel_entry_2_0": false,
+    "is_tunnel_entry_5_0": false,
+    "junctions": [
+      {
+        "level": 0,
+        "x": 2,
+        "y": 0
+      },
+      {
+        "level": 0,
+        "x": 5,
+        "y": 0
+      },
+      {
+        "level": 0,
+        "x": 5,
+        "y": 1
+      }
+    ],
+    "node_count": 9,
+    "platform_preview_3": {
+      "edges": [
+        {
+          "a": {
+            "level": 0,
+            "x": 2,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 3,
+            "y": 0
+          }
+        },
+        {
+          "a": {
+            "level": 0,
+            "x": 3,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 4,
+            "y": 0
+          }
+        },
+        {
+          "a": {
+            "level": 0,
+            "x": 4,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 5,
+            "y": 0
+          }
+        }
+      ],
+      "ok": true
+    },
+    "section_edges": [
+      {
+        "a": {
+          "level": 0,
+          "x": 0,
+          "y": 0
+        },
+        "b": {
+          "level": 0,
+          "x": 1,
+          "y": 0
+        }
+      },
+      {
+        "a": {
+          "level": 0,
+          "x": 1,
+          "y": 0
+        },
+        "b": {
+          "level": 0,
+          "x": 2,
+          "y": 0
+        }
+      },
+      {
+        "a": {
+          "level": 0,
+          "x": 2,
+          "y": 0
+        },
+        "b": {
+          "level": 0,
+          "x": 3,
+          "y": 0
+        }
+      },
+      {
+        "a": {
+          "level": 0,
+          "x": 3,
+          "y": 0
+        },
+        "b": {
+          "level": 0,
+          "x": 4,
+          "y": 0
+        }
+      },
+      {
+        "a": {
+          "level": 0,
+          "x": 4,
+          "y": 0
+        },
+        "b": {
+          "level": 0,
+          "x": 5,
+          "y": 0
+        }
+      },
+      {
+        "a": {
+          "level": 0,
+          "x": 5,
+          "y": 0
+        },
+        "b": {
+          "level": 0,
+          "x": 6,
+          "y": 0
+        }
+      },
+      {
+        "a": {
+          "level": 0,
+          "x": 6,
+          "y": 0
+        },
+        "b": {
+          "level": 0,
+          "x": 7,
+          "y": 0
+        }
+      },
+      {
+        "a": {
+          "level": 0,
+          "x": 7,
+          "y": 0
+        },
+        "b": {
+          "level": 0,
+          "x": 8,
+          "y": 0
+        }
+      }
+    ],
+    "section_nodes": [
+      {
+        "level": 0,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "level": 0,
+        "x": 1,
+        "y": 0
+      },
+      {
+        "level": 0,
+        "x": 2,
+        "y": 0
+      },
+      {
+        "level": 0,
+        "x": 3,
+        "y": 0
+      },
+      {
+        "level": 0,
+        "x": 4,
+        "y": 0
+      },
+      {
+        "level": 0,
+        "x": 5,
+        "y": 0
+      },
+      {
+        "level": 0,
+        "x": 6,
+        "y": 0
+      },
+      {
+        "level": 0,
+        "x": 7,
+        "y": 0
+      },
+      {
+        "level": 0,
+        "x": 8,
+        "y": 0
+      }
+    ],
+    "train_preview_len2": {
+      "edges": [
+        {
+          "a": {
+            "level": 0,
+            "x": 2,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 3,
+            "y": 0
+          }
+        },
+        {
+          "a": {
+            "level": 0,
+            "x": 3,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 4,
+            "y": 0
+          }
+        }
+      ],
+      "ok": true
+    }
+  },
+  "pathfinder": {
+    "grid_path_pose_1_0": [
+      {
+        "level": 0,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "level": 0,
+        "x": 1,
+        "y": 0
+      },
+      {
+        "level": 0,
+        "x": 2,
+        "y": 0
+      },
+      {
+        "level": 0,
+        "x": 3,
+        "y": 0
+      },
+      {
+        "level": 0,
+        "x": 4,
+        "y": 0
+      }
+    ],
+    "grid_path_pose_zero": [
+      {
+        "level": 0,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "level": 0,
+        "x": 1,
+        "y": 0
+      },
+      {
+        "level": 0,
+        "x": 2,
+        "y": 0
+      },
+      {
+        "level": 0,
+        "x": 3,
+        "y": 1
+      }
+    ],
+    "tunnel_path_between_stubs": [
+      {
+        "level": 0,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "level": 1,
+        "x": -1,
+        "y": 0
+      },
+      {
+        "level": 1,
+        "x": -2,
+        "y": 1
+      },
+      {
+        "level": 1,
+        "x": -2,
+        "y": 2
+      },
+      {
+        "level": 1,
+        "x": -1,
+        "y": 3
+      },
+      {
+        "level": 1,
+        "x": 0,
+        "y": 3
+      },
+      {
+        "level": 1,
+        "x": 1,
+        "y": 2
+      },
+      {
+        "level": 1,
+        "x": 2,
+        "y": 1
+      },
+      {
+        "level": 1,
+        "x": 3,
+        "y": 0
+      },
+      {
+        "level": 1,
+        "x": 4,
+        "y": 0
+      },
+      {
+        "level": 0,
+        "x": 5,
+        "y": 0
+      }
+    ],
+    "tunnel_path_under_existing_track": null
+  },
+  "pathfinder_blocked": {
+    "find_grid_path_blocked": {
+      "error": "Start or end node is blocked",
+      "error_type": "ValueError",
+      "ok": false
+    },
+    "is_node_blocked_2": true,
+    "is_node_blocked_5": true
+  },
+  "signalling": {
+    "auto_connect_message": null,
+    "auto_connect_next_signal_pose": {
+      "direction": {
+        "x": 1,
+        "y": 0
+      },
+      "node": {
+        "level": 0,
+        "x": 5,
+        "y": 0
+      }
+    },
+    "auto_signals_count": 1,
+    "connect_success": true,
+    "connected_next_signal_pose": {
+      "direction": {
+        "x": 1,
+        "y": 0
+      },
+      "node": {
+        "level": 0,
+        "x": 5,
+        "y": 0
+      }
+    },
+    "connected_path": [
+      {
+        "a": {
+          "level": 0,
+          "x": 1,
+          "y": 0
+        },
+        "b": {
+          "level": 0,
+          "x": 2,
+          "y": 0
+        }
+      },
+      {
+        "a": {
+          "level": 0,
+          "x": 2,
+          "y": 0
+        },
+        "b": {
+          "level": 0,
+          "x": 3,
+          "y": 0
+        }
+      },
+      {
+        "a": {
+          "level": 0,
+          "x": 3,
+          "y": 0
+        },
+        "b": {
+          "level": 0,
+          "x": 4,
+          "y": 0
+        }
+      },
+      {
+        "a": {
+          "level": 0,
+          "x": 4,
+          "y": 0
+        },
+        "b": {
+          "level": 0,
+          "x": 5,
+          "y": 0
+        }
+      }
+    ],
+    "find_path": [
+      {
+        "direction": {
+          "x": 1,
+          "y": 0
+        },
+        "node": {
+          "level": 0,
+          "x": 1,
+          "y": 0
+        }
+      },
+      {
+        "direction": {
+          "x": 1,
+          "y": 0
+        },
+        "node": {
+          "level": 0,
+          "x": 2,
+          "y": 0
+        }
+      },
+      {
+        "direction": {
+          "x": 1,
+          "y": 0
+        },
+        "node": {
+          "level": 0,
+          "x": 3,
+          "y": 0
+        }
+      },
+      {
+        "direction": {
+          "x": 1,
+          "y": 0
+        },
+        "node": {
+          "level": 0,
+          "x": 4,
+          "y": 0
+        }
+      },
+      {
+        "direction": {
+          "x": 1,
+          "y": 0
+        },
+        "node": {
+          "level": 0,
+          "x": 5,
+          "y": 0
+        }
+      }
+    ],
+    "find_path_same_node": null,
+    "locked_after_connect": {
+      "0,0->1,0": false,
+      "1,0->2,0": true,
+      "2,0->3,0": true,
+      "3,0->4,0": true,
+      "4,0->5,0": true,
+      "5,0->6,0": false,
+      "6,0->7,0": false,
+      "7,0->8,0": false
+    },
+    "locked_after_drop": {
+      "0,0->1,0": false,
+      "1,0->2,0": false,
+      "2,0->3,0": false,
+      "3,0->4,0": false,
+      "4,0->5,0": false,
+      "5,0->6,0": false,
+      "6,0->7,0": false,
+      "7,0->8,0": false
+    },
+    "path_preview": [
+      {
+        "a": {
+          "level": 0,
+          "x": 1,
+          "y": 0
+        },
+        "b": {
+          "level": 0,
+          "x": 2,
+          "y": 0
+        }
+      },
+      {
+        "a": {
+          "level": 0,
+          "x": 2,
+          "y": 0
+        },
+        "b": {
+          "level": 0,
+          "x": 3,
+          "y": 0
+        }
+      },
+      {
+        "a": {
+          "level": 0,
+          "x": 3,
+          "y": 0
+        },
+        "b": {
+          "level": 0,
+          "x": 4,
+          "y": 0
+        }
+      },
+      {
+        "a": {
+          "level": 0,
+          "x": 4,
+          "y": 0
+        },
+        "b": {
+          "level": 0,
+          "x": 5,
+          "y": 0
+        }
+      }
+    ],
+    "set_initial_path_edges": [
+      {
+        "a": {
+          "level": 0,
+          "x": 0,
+          "y": 0
+        },
+        "b": {
+          "level": 0,
+          "x": 1,
+          "y": 0
+        }
+      }
+    ],
+    "set_initial_path_signal_pose": {
+      "direction": {
+        "x": 1,
+        "y": 0
+      },
+      "node": {
+        "level": 0,
+        "x": 1,
+        "y": 0
+      }
+    }
+  },
+  "synthetic_save": {
+    "document": {
+      "graph": {
+        "directed": false,
+        "edges": [
+          {
+            "length": 50,
+            "level": 0,
+            "source": {
+              "level": 0,
+              "x": 0,
+              "y": 0
+            },
+            "speed": 90,
+            "target": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            }
+          },
+          {
+            "length": 50,
+            "level": 0,
+            "source": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            },
+            "speed": 90,
+            "station": 1,
+            "target": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            }
+          },
+          {
+            "length": 50,
+            "level": 0,
+            "source": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "speed": 90,
+            "station": 1,
+            "target": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          },
+          {
+            "length": 50,
+            "level": 0,
+            "source": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            },
+            "speed": 90,
+            "target": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            }
+          },
+          {
+            "length": 50,
+            "level": 0,
+            "source": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            },
+            "speed": 90,
+            "target": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            }
+          }
+        ],
+        "graph": {},
+        "multigraph": false,
+        "nodes": [
+          {
+            "id": {
+              "level": 0,
+              "x": 0,
+              "y": 0
+            }
+          },
+          {
+            "id": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            }
+          },
+          {
+            "id": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "station": 1
+          },
+          {
+            "id": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          },
+          {
+            "id": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            }
+          },
+          {
+            "id": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            }
+          }
+        ]
+      },
+      "signal_repository": [
+        {
+          "direction": {
+            "x": 1,
+            "y": 0
+          },
+          "node": {
+            "level": 0,
+            "x": 1,
+            "y": 0
+          }
+        },
+        {
+          "direction": {
+            "x": 1,
+            "y": 0
+          },
+          "node": {
+            "level": 0,
+            "x": 4,
+            "y": 0
+          }
+        }
+      ],
+      "station_repository": {
+        "next_id": 3,
+        "stations": [
+          {
+            "id": 1,
+            "name": "Central",
+            "node": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "platforms": [
+              [
+                {
+                  "a": {
+                    "level": 0,
+                    "x": 1,
+                    "y": 0
+                  },
+                  "b": {
+                    "level": 0,
+                    "x": 2,
+                    "y": 0
+                  }
+                },
+                {
+                  "a": {
+                    "level": 0,
+                    "x": 2,
+                    "y": 0
+                  },
+                  "b": {
+                    "level": 0,
+                    "x": 3,
+                    "y": 0
+                  }
+                }
+              ]
+            ]
+          },
+          {
+            "id": 2,
+            "name": "East",
+            "node": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            },
+            "platforms": []
+          }
+        ]
+      },
+      "timetable_repository": [
+        {
+          "code": "S1",
+          "color": "BLUE",
+          "first_train": 480,
+          "frequency": 30,
+          "last_train": 600,
+          "stops": [
+            {
+              "id": 1,
+              "stop_time": null,
+              "travel_time": null
+            },
+            {
+              "id": 2,
+              "stop_time": null,
+              "travel_time": 3
+            }
+          ]
+        }
+      ],
+      "train_repository": {
+        "next_id": 1,
+        "trains": [
+          {
+            "_path_distance": 25.0,
+            "config": {
+              "acceleration": 4.32,
+              "acceleration_in_m_s2": 1.2,
+              "car_count": 1,
+              "deceleration": 5.04,
+              "deceleration_in_m_s2": 1.4,
+              "max_speed": 160
+            },
+            "id": 1,
+            "path": [
+              {
+                "a": {
+                  "level": 0,
+                  "x": 3,
+                  "y": 0
+                },
+                "b": {
+                  "level": 0,
+                  "x": 4,
+                  "y": 0
+                }
+              },
+              {
+                "a": {
+                  "level": 0,
+                  "x": 4,
+                  "y": 0
+                },
+                "b": {
+                  "level": 0,
+                  "x": 5,
+                  "y": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "normalized_sha256": "1d7950c9b89aa868a2a0c16dbaf32ba65817b300850f914533e88c9e9f0c2455",
+    "raw_keys": [
+      "graph",
+      "signal_repository",
+      "station_repository",
+      "timetable_repository",
+      "train_repository"
+    ],
+    "reloaded_matches": true
+  },
+  "time": {
+    "after_add_86399_5": {
+      "current_time": 86399.5,
+      "hms": [
+        "23",
+        "59",
+        "59"
+      ]
+    },
+    "hms_3661_9": [
+      "1",
+      "1",
+      "1"
+    ],
+    "hms_after_set": [
+      "4",
+      "49",
+      "0"
+    ],
+    "in_minutes_after_set": 289,
+    "initial_hms": [
+      "--",
+      "--",
+      "--"
+    ],
+    "set_04_49": {
+      "ok": true,
+      "value": true
+    },
+    "set_invalid": {
+      "ok": true,
+      "value": false
+    }
+  },
+  "timetable": {
+    "get_full_travel_time": 11,
+    "schedule_after_depart": {
+      "arrival_time": 425,
+      "departure_time": 427,
+      "index": 1,
+      "next_station": "Beta",
+      "remaining_stops": [
+        {
+          "arrival": "07:05",
+          "departure": "07:07",
+          "station": "Beta",
+          "type": "stop"
+        },
+        {
+          "arrival": "07:11",
+          "departure": "ARR",
+          "station": "Gamma",
+          "type": "stop"
+        }
+      ]
+    },
+    "schedule_initial": {
+      "arrival_time_initial": null,
+      "color": "GREEN",
+      "departure_time_initial": 420,
+      "index": 0,
+      "next_station": "Alpha",
+      "remaining_stops": [
+        {
+          "arrival": "DEP",
+          "departure": "07:00",
+          "station": "Alpha",
+          "type": "stop"
+        },
+        {
+          "arrival": "07:05",
+          "departure": "07:07",
+          "station": "Beta",
+          "type": "stop"
+        },
+        {
+          "arrival": "07:11",
+          "departure": "ARR",
+          "station": "Gamma",
+          "type": "stop"
+        }
+      ],
+      "stops": [
+        {
+          "arrival_time": null,
+          "departure_time": 420,
+          "station": "Alpha"
+        },
+        {
+          "arrival_time": 425,
+          "departure_time": 427,
+          "station": "Beta"
+        },
+        {
+          "arrival_time": 431,
+          "departure_time": null,
+          "station": "Gamma"
+        }
+      ],
+      "timetable_code": "T1"
+    },
+    "start_times_after_create": [
+      480,
+      540
+    ],
+    "start_times_before": [
+      420,
+      480,
+      540
+    ],
+    "to_dict": {
+      "code": "T1",
+      "color": "GREEN",
+      "first_train": 420,
+      "frequency": 60,
+      "last_train": 540,
+      "stops": [
+        {
+          "id": 1,
+          "stop_time": null,
+          "travel_time": null
+        },
+        {
+          "id": 2,
+          "stop_time": 2,
+          "travel_time": 5
+        },
+        {
+          "id": 3,
+          "stop_time": null,
+          "travel_time": 4
+        }
+      ]
+    }
+  },
+  "train_simulation": {
+    "config": {
+      "car_count": 2,
+      "copy_acceleration": 4.32,
+      "copy_deceleration": 5.04,
+      "to_dict": {
+        "acceleration": null,
+        "acceleration_in_m_s2": 1.2,
+        "car_count": 2,
+        "deceleration": null,
+        "deceleration_in_m_s2": 1.4,
+        "max_speed": 160
+      },
+      "total_length": 55
+    },
+    "initial": {
+      "distance_until_next_edge": 0.0,
+      "id": 1,
+      "is_late": false,
+      "live": true,
+      "occupied_rails": [
+        {
+          "a": {
+            "level": 0,
+            "x": 0,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 1,
+            "y": 0
+          }
+        },
+        {
+          "a": {
+            "level": 0,
+            "x": 1,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 2,
+            "y": 0
+          }
+        }
+      ],
+      "path": [
+        {
+          "a": {
+            "level": 0,
+            "x": 0,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 1,
+            "y": 0
+          }
+        },
+        {
+          "a": {
+            "level": 0,
+            "x": 1,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 2,
+            "y": 0
+          }
+        },
+        {
+          "a": {
+            "level": 0,
+            "x": 2,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 3,
+            "y": 0
+          }
+        },
+        {
+          "a": {
+            "level": 0,
+            "x": 3,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 4,
+            "y": 0
+          }
+        },
+        {
+          "a": {
+            "level": 0,
+            "x": 4,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 5,
+            "y": 0
+          }
+        },
+        {
+          "a": {
+            "level": 0,
+            "x": 5,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 6,
+            "y": 0
+          }
+        },
+        {
+          "a": {
+            "level": 0,
+            "x": 6,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 7,
+            "y": 0
+          }
+        },
+        {
+          "a": {
+            "level": 0,
+            "x": 7,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 8,
+            "y": 0
+          }
+        },
+        {
+          "a": {
+            "level": 0,
+            "x": 2,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 3,
+            "y": 0
+          }
+        },
+        {
+          "a": {
+            "level": 0,
+            "x": 3,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 4,
+            "y": 0
+          }
+        },
+        {
+          "a": {
+            "level": 0,
+            "x": 4,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 5,
+            "y": 0
+          }
+        },
+        {
+          "a": {
+            "level": 0,
+            "x": 5,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 6,
+            "y": 0
+          }
+        },
+        {
+          "a": {
+            "level": 0,
+            "x": 6,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 7,
+            "y": 0
+          }
+        },
+        {
+          "a": {
+            "level": 0,
+            "x": 7,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 8,
+            "y": 0
+          }
+        },
+        {
+          "a": {
+            "level": 0,
+            "x": 8,
+            "y": 0
+          },
+          "b": {
+            "level": 0,
+            "x": 9,
+            "y": 0
+          }
+        }
+      ],
+      "path_distance": 45.0,
+      "routed_to_station": false,
+      "speed": 0.0,
+      "stop_time_counter": 0.0
+    },
+    "snapshots": [
+      {
+        "distance_until_next_edge": 49.99875,
+        "id": 1,
+        "is_late": false,
+        "live": true,
+        "occupied_rails": [
+          {
+            "a": {
+              "level": 0,
+              "x": 0,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          }
+        ],
+        "path": [
+          {
+            "a": {
+              "level": 0,
+              "x": 0,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 8,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 8,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 8,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 9,
+              "y": 0
+            }
+          }
+        ],
+        "path_distance": 45.00125,
+        "routed_to_station": false,
+        "speed": 0.21600000000000003,
+        "stop_time_counter": 0.0,
+        "tick": 1
+      },
+      {
+        "distance_until_next_edge": 49.9945,
+        "id": 1,
+        "is_late": false,
+        "live": true,
+        "occupied_rails": [
+          {
+            "a": {
+              "level": 0,
+              "x": 0,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          }
+        ],
+        "path": [
+          {
+            "a": {
+              "level": 0,
+              "x": 0,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 8,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 8,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 8,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 9,
+              "y": 0
+            }
+          }
+        ],
+        "path_distance": 45.0055,
+        "routed_to_station": false,
+        "speed": 0.43200000000000005,
+        "stop_time_counter": 0.0,
+        "tick": 2
+      },
+      {
+        "distance_until_next_edge": 49.963750000000005,
+        "id": 1,
+        "is_late": false,
+        "live": true,
+        "occupied_rails": [
+          {
+            "a": {
+              "level": 0,
+              "x": 0,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          }
+        ],
+        "path": [
+          {
+            "a": {
+              "level": 0,
+              "x": 0,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 8,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 8,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 8,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 9,
+              "y": 0
+            }
+          }
+        ],
+        "path_distance": 45.036249999999995,
+        "routed_to_station": false,
+        "speed": 1.08,
+        "stop_time_counter": 0.0,
+        "tick": 5
+      },
+      {
+        "distance_until_next_edge": 49.852500000000006,
+        "id": 1,
+        "is_late": false,
+        "live": true,
+        "occupied_rails": [
+          {
+            "a": {
+              "level": 0,
+              "x": 0,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          }
+        ],
+        "path": [
+          {
+            "a": {
+              "level": 0,
+              "x": 0,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 8,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 8,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 8,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 9,
+              "y": 0
+            }
+          }
+        ],
+        "path_distance": 45.147499999999994,
+        "routed_to_station": false,
+        "speed": 2.16,
+        "stop_time_counter": 0.0,
+        "tick": 10
+      },
+      {
+        "distance_until_next_edge": 49.405,
+        "id": 1,
+        "is_late": false,
+        "live": true,
+        "occupied_rails": [
+          {
+            "a": {
+              "level": 0,
+              "x": 0,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          }
+        ],
+        "path": [
+          {
+            "a": {
+              "level": 0,
+              "x": 0,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 8,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 8,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 8,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 9,
+              "y": 0
+            }
+          }
+        ],
+        "path_distance": 45.595,
+        "routed_to_station": false,
+        "speed": 4.320000000000002,
+        "stop_time_counter": 0.0,
+        "tick": 20
+      },
+      {
+        "distance_until_next_edge": 47.60999999999996,
+        "id": 1,
+        "is_late": false,
+        "live": true,
+        "occupied_rails": [
+          {
+            "a": {
+              "level": 0,
+              "x": 0,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          }
+        ],
+        "path": [
+          {
+            "a": {
+              "level": 0,
+              "x": 0,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 1,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 8,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 2,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 3,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 4,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 5,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 6,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 7,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 8,
+              "y": 0
+            }
+          },
+          {
+            "a": {
+              "level": 0,
+              "x": 8,
+              "y": 0
+            },
+            "b": {
+              "level": 0,
+              "x": 9,
+              "y": 0
+            }
+          }
+        ],
+        "path_distance": 47.39000000000004,
+        "routed_to_station": false,
+        "speed": 8.640000000000004,
+        "stop_time_counter": 0.0,
+        "tick": 40
+      }
+    ],
+    "train_id": 1
+  }
+}

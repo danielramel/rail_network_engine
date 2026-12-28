@@ -1,0 +1,206 @@
+{
+  "_note": "config values are class attributes; Color.all() order is not significant",
+  "color_from_speed": {
+    "-5": [
+      255,
+      192,
+      203
+    ],
+    "0": [
+      255,
+      192,
+      203
+    ],
+    "10": [
+      0,
+      0,
+      255
+    ],
+    "100": [
+      127,
+      182,
+      100
+    ],
+    "120": [
+      255,
+      165,
+      0
+    ],
+    "135": [
+      227,
+      182,
+      0
+    ],
+    "150": [
+      200,
+      200,
+      0
+    ],
+    "175": [
+      227,
+      196,
+      101
+    ],
+    "200": [
+      255,
+      192,
+      203
+    ],
+    "250": [
+      255,
+      192,
+      203
+    ],
+    "45": [
+      0,
+      100,
+      227
+    ],
+    "80": [
+      0,
+      200,
+      200
+    ]
+  },
+  "colors": {
+    "BLACK": [
+      0,
+      0,
+      0
+    ],
+    "BLUE": [
+      0,
+      0,
+      255
+    ],
+    "BROWN": [
+      165,
+      42,
+      42
+    ],
+    "CYAN": [
+      0,
+      200,
+      200
+    ],
+    "DARKGREY": [
+      100,
+      100,
+      100
+    ],
+    "GREEN": [
+      0,
+      200,
+      0
+    ],
+    "GREY": [
+      180,
+      180,
+      180
+    ],
+    "LIGHTBLUE": [
+      173,
+      216,
+      230
+    ],
+    "LIGHTGREY": [
+      200,
+      200,
+      200
+    ],
+    "LIME": [
+      0,
+      255,
+      0
+    ],
+    "MAGENTA": [
+      200,
+      0,
+      200
+    ],
+    "ORANGE": [
+      255,
+      165,
+      0
+    ],
+    "PINK": [
+      255,
+      192,
+      203
+    ],
+    "PURPLE": [
+      128,
+      0,
+      128
+    ],
+    "RED": [
+      200,
+      0,
+      0
+    ],
+    "WHITE": [
+      255,
+      255,
+      255
+    ],
+    "YELLOW": [
+      200,
+      200,
+      0
+    ]
+  },
+  "config": {
+    "BUTTON_SIZE": 50,
+    "FPS": 20,
+    "GRID_SIZE": 40,
+    "LONG_SECTION_LENGTH": 500,
+    "MAPS_FOLDER": "maps",
+    "MAX_PLATFORM_EDGE_COUNT": 12,
+    "MAX_TRACK_SPEED": 200,
+    "MAX_TRAIN_CAR_COUNT": 16,
+    "MIN_TRACK_SPEED": 10,
+    "MIN_TRAIN_STOP_TIME": 30,
+    "SHORT_SECTION_LENGTH": 50,
+    "STATION_RECT_HEIGHT": 1,
+    "STATION_RECT_WIDTH": 6,
+    "TRACK_SPEED_INCREMENT": 10,
+    "TRAIN_CAR_GAP": 5,
+    "TRAIN_CAR_LENGTH": 25,
+    "TRAIN_SAFETY_BUFFER": 0
+  },
+  "edge_action_order": [
+    "NO_SPEED",
+    "SPEED",
+    "PLATFORM",
+    "LOCKED_PLATFORM",
+    "PLATFORM_SELECTED",
+    "PLATFORM_PREVIEW",
+    "INVALID_PLATFORM",
+    "BULLDOZE",
+    "LOCKED",
+    "LOCKED_PREVIEW",
+    "INVALID_TRAIN_PLACEMENT"
+  ],
+  "rail_reverse": {
+    "edge": {
+      "a": {
+        "level": 0,
+        "x": 1,
+        "y": 0
+      },
+      "b": {
+        "level": 0,
+        "x": 0,
+        "y": 0
+      }
+    },
+    "length": 50,
+    "speed": 100
+  },
+  "time_control_modes": {
+    "FAST_FORWARD": 5,
+    "PAUSE": 0,
+    "PLAY": 1,
+    "SUPER_FAST_FORWARD": 30
+  }
+}
