@@ -1,12 +1,13 @@
 # Project agent rules
 
-- The Python app in `src/` and the maps in `maps/` are the **reference implementation**. Do not edit, move, or delete them.
-- The web app lives in `web/` (Vite + TypeScript strict + Svelte 5 + Canvas 2D + Vitest). There is no backend. It is self-contained: maps/icons are in `web/assets/`, and test fixtures are in `web/fixtures/`.
-- The browser migration is complete; the old `MIGRATION/` phase files have been removed.
-- Port 1:1 first: mirror the `src/` directory tree under `web/src/`, keep snake_case file names, class names, method names, and JSON shapes. Refactor only after tests pass.
-- `web/fixtures/*.json` are the behavioral spec. Never hand-edit them; regenerate from the Python reference only with `.venv/bin/python web/scripts/dump_fixtures.py`.
-- Run `cd web && npm test && npm run check && npm run build` before marking work done.
-- **Git staging:** this working tree already has unrelated dirty files (CRLF changes and docs). Never run `git add -A` or `git add .`; stage only files you created or changed.
+- The Python/Pygame app in `src/` and the maps in `maps/` are the **reference implementation**. Do not edit, move, or delete them.
+- The browser app lives in `web/` (Vite + TypeScript strict + Svelte 5 runes + Canvas 2D + Vitest). There is no backend. It is self-contained: source maps/icons are in `web/assets/`, golden fixtures in `web/fixtures/`, and tests in `web/tests/`.
+- The migration is complete; the old `MIGRATION/` phase files have been removed. Core domain modules under `web/src/core/` mirror the Python tree and should keep Python-compatible behavior and JSON shapes. UI is implemented with Svelte components, Canvas rendering, and browser services rather than a 1:1 port of the PyQt widgets.
+- `web/assets/` is the source of truth for maps and icons. `npm run sync-assets` (`scripts/sync_assets.mjs`, also run automatically by `predev`/`pretest`/`prebuild`) copies them into gitignored `web/public/maps/` and `web/public/icons/` and generates `web/public/maps/index.json`. Never edit generated copies in `web/public/` or `web/dist/`; edit `web/assets/` and re-run `npm run sync-assets` if changing assets while a dev server is running.
+- `web/fixtures/*.json` are the behavioral spec. Never hand-edit them; regenerate from the Python reference only with `.venv/bin/python web/scripts/dump_fixtures.py`. All five fixture documents are consumed by Vitest, including cross-fixture and stack-invariant checks in `web/tests/parity.test.ts`. `Krakow.json` is a recorded legacy load failure; do not add support for that format.
+- Run `cd web && npm test && npm run check && npm run build` before marking work done. Use `npm ci` for dependencies and `npm run dev` for local development.
+- Production builds use the Vite base `/rail_network_engine/` for GitHub Pages. Map URLs use slug routes (`/<slug>`). If the base path changes, keep `web/vite.config.ts` and `web/public/404.html` (the GitHub Pages SPA fallback) in sync. `.github/workflows/deploy.yml` tests, type-checks, builds `web/`, and deploys `web/dist/` on pushes to `main`.
+- **Git staging:** this working tree already has unrelated dirty files (CRLF changes and docs). Never run `git add -A` or `git add .`; stage only files you created or changed. Do not commit generated `web/public/maps/`, `web/public/icons/`, `web/dist/`, or `node_modules/`; `web/assets/maps/` is intentionally tracked via the exception in `web/.gitignore`.
 - If a fixture mismatches or a reference bug blocks you: stop and report. Do not patch the Python reference.
-- Stack invariants: no `networkx`, no `PyQt6`, no `tkinter`, no `pygame` imports in `web/`; no WebGL/Pixi. Keep fixed simulation timestep `Config.FPS = 20` and Python numeric/JSON semantics.
+- Stack invariants: no `networkx`, `PyQt6`, `tkinter`, or `pygame` imports in `web/`; no WebGL/Pixi. Keep fixed simulation timestep `Config.FPS = 20` and Python numeric/JSON semantics.
 - Preserve old-map compatibility: files saved by `web/` must load in the Python reference and vice versa.
