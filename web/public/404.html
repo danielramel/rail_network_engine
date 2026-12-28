@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rail Simulator</title>
+    <script>
+      (function () {
+        // Keep this in sync with the Vite `base` in web/vite.config.ts.
+        var base = '/rail_network_engine/';
+        var target =
+          window.location.pathname +
+          window.location.search +
+          window.location.hash;
+        try {
+          window.sessionStorage.setItem('rail-simulator:spa-redirect', target);
+        } catch (error) {
+          // Session storage may be unavailable; fall back to the home screen.
+        }
+        window.location.replace(base);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

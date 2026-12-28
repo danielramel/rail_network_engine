@@ -7,13 +7,18 @@
     type MapManifestEntry,
   } from './shared/ui/services/app_io';
   import { RailwaySystem } from './core/models/railway/railway_system';
+  import { map_path } from './lib/router';
 
   let {
     on_start,
     alert = null,
     on_dismiss_alert = () => {},
   }: {
-    on_start: (railway: RailwaySystem, filepath: string | null) => void;
+    on_start: (
+      railway: RailwaySystem,
+      filepath: string | null,
+      map_entry?: MapManifestEntry | null,
+    ) => void;
     alert?: string | null;
     on_dismiss_alert?: () => void;
   } = $props();
@@ -86,12 +91,29 @@
     const railway = new RailwaySystem();
     try {
       await load_railway_from_url(railway, entry.url);
-      on_start(railway, entry.url);
+      on_start(railway, entry.url, entry);
     } catch {
       local_alert = `Failed to load file: ${entry.url}`;
     } finally {
       loading_map = null;
     }
+  }
+
+  function on_map_click(event: MouseEvent, entry: MapManifestEntry): void {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    event.preventDefault();
+    if (loading_map !== null) {
+      return;
+    }
+    void choose_map(entry);
   }
 </script>
 
@@ -160,18 +182,18 @@
       {:else}
         <div class="map-grid">
           {#each maps as entry, index (entry.name)}
-            <button
-              type="button"
-              class={{ 'map-card': true, loading: loading_map === entry.name }}
-              disabled={loading_map !== null}
-              onclick={() => void choose_map(entry)}
+            <a
+              class={{ 'map-card': true, loading: loading_map === entry.name, disabled: loading_map !== null }}
+              href={map_path(entry)}
+              aria-disabled={loading_map !== null}
+              onclick={(event) => on_map_click(event, entry)}
             >
               <span class="map-badge">{index + 1}</span>
               <span class="map-title">{entry.title}</span>
               {#if loading_map === entry.name}
                 <span class="map-loading">Loading…</span>
               {/if}
-            </button>
+            </a>
           {/each}
         </div>
       {/if}

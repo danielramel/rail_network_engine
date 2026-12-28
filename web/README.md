@@ -74,6 +74,14 @@ configured base. Dev and test runs keep the root base (`/`). If the repository
 is renamed, a custom domain is used, or the site is hosted at the root, update
 `base` in `web/vite.config.ts`.
 
+Opening a map from the home screen updates the browser URL to its slug (for
+example `/142`, or `/rail_network_engine/142` in production), and visiting that
+URL directly opens the map. Unknown map slugs return to the home screen with a
+notice. `web/public/404.html` provides the GitHub Pages fallback for these
+direct URLs; keep its `base` in sync with `vite.config.ts` if the deploy path
+changes. Other static hosts need an SPA fallback (rewrite unknown paths to
+`index.html`), which most hosts support.
+
 The GitHub Actions workflow `.github/workflows/deploy.yml` tests, type-checks
 and builds `web/` on every push to `main`, then publishes `web/dist/` to GitHub
 Pages. In the repository settings, set **Pages → Build and deployment → Source**
