@@ -7,7 +7,7 @@
 - [x] 02-geometry-config-camera.md
 - [x] 03-models-graph-repositories.md
 - [x] 04-services-train-railway.md
-- [ ] 05-states-events-targets-controllers.md
+- [x] 05-states-events-targets-controllers.md
 - [ ] 06-canvas-renderer-draw-utils.md
 - [ ] 07-app-shell-home-setup-ui.md
 - [ ] 08-simulation-timetable-ui.md
@@ -15,7 +15,7 @@
 
 ## Current phase
 
-`05-states-events-targets-controllers.md`
+`06-canvas-renderer-draw-utils.md`
 
 ## Decisions
 
@@ -36,3 +36,4 @@
 - 02 geometry/config/camera: ported `pyRound`/stable keys, Config, Color, `color_from_speed`, EdgeAction, Rail, Position/Node/Edge/Direction/Pose, and Camera; geometry/config/camera fixture suites (20 tests) pass; `npm run check` and `npm run build` pass. `config.json` `time_control_modes` belongs to `TimeControlMode` in `simulation_state.py` (phase 05).
 - 03 models/graph/repositories: ported Time, Station, Signal, Schedule, Timetable, TrainConfig, networkx-free GraphAdapter, and station/signal/timetable repositories; models and graph_adapter fixture/roundtrip suites (17 tests) pass; `npm run check` and `npm run build` pass.
 - 04 services/train/railway: ported GraphService, PathFinder, SignallingService, Train, TrainRepository, and RailwaySystem; services/train/railway/maps fixture suites (21 tests) pass including all 10 valid maps roundtrip and legacy Krakow failure; `npm run check` and `npm run build` pass.
+- 05 states/events/targets/controllers: ported AppState/SetupState/ConstructionState/TrainPlacementState/SimulationState, `SimEvent` + input layer, keyboard shortcut mappings, simulation/construction/train-placement targets and controllers, and CameraController; added fixture-backed states/targets/controllers suites (24 tests), including target resolution against `interaction.json`; normalized `-0` in `Direction.opposite` and fixed Python floor-mod precision in `Time`; full test suite (87 tests), `npm run check`, and `npm run build` pass.

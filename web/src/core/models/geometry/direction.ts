@@ -28,7 +28,10 @@ export class Direction {
   }
 
   opposite(): Direction {
-    return new Direction(-this.x, -this.y);
+    return new Direction(
+      this.x === 0 ? 0 : -this.x,
+      this.y === 0 ? 0 : -this.y,
+    );
   }
 
   *[Symbol.iterator](): Iterator<number> {

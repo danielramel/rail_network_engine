@@ -59,3 +59,50 @@ export function compareNodes(a: NodeKeyLike, b: NodeKeyLike): number {
   }
   return 0;
 }
+
+/**
+ * Set with Python-style value equality/hashing for value objects such as
+ * Node and Edge (keyed by their canonical string keys, never identity).
+ */
+export class ValueSet<T> extends Set<T> {
+  private readonly _key_of: (value: T) => string;
+
+  constructor(key_of: (value: T) => string, values: Iterable<T> = []) {
+    super();
+    this._key_of = key_of;
+    for (const value of values) {
+      this.add(value);
+    }
+  }
+
+  override add(value: T): this {
+    const key = this._key_of(value);
+    for (const existing of super.values()) {
+      if (this._key_of(existing) === key) {
+        return this;
+      }
+    }
+    super.add(value);
+    return this;
+  }
+
+  override has(value: T): boolean {
+    const key = this._key_of(value);
+    for (const existing of super.values()) {
+      if (this._key_of(existing) === key) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  override delete(value: T): boolean {
+    const key = this._key_of(value);
+    for (const existing of super.values()) {
+      if (this._key_of(existing) === key) {
+        return super.delete(existing);
+      }
+    }
+    return false;
+  }
+}

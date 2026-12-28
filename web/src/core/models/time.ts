@@ -1,5 +1,9 @@
 function pyFloorMod(value: number, divisor: number): number {
-  return ((value % divisor) + divisor) % divisor;
+  const remainder = value % divisor;
+  if (remainder === 0) {
+    return 0;
+  }
+  return remainder < 0 ? remainder + divisor : remainder;
 }
 
 function parsePyInt(text: string): number | null {
