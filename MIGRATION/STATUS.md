@@ -9,13 +9,13 @@
 - [x] 04-services-train-railway.md
 - [x] 05-states-events-targets-controllers.md
 - [x] 06-canvas-renderer-draw-utils.md
-- [ ] 07-app-shell-home-setup-ui.md
+- [x] 07-app-shell-home-setup-ui.md
 - [ ] 08-simulation-timetable-ui.md
 - [ ] 09-verification-deploy.md
 
 ## Current phase
 
-`07-app-shell-home-setup-ui.md`
+`08-simulation-timetable-ui.md`
 
 ## Decisions
 
@@ -38,3 +38,4 @@
 - 04 services/train/railway: ported GraphService, PathFinder, SignallingService, Train, TrainRepository, and RailwaySystem; services/train/railway/maps fixture suites (21 tests) pass including all 10 valid maps roundtrip and legacy Krakow failure; `npm run check` and `npm run build` pass.
 - 05 states/events/targets/controllers: ported AppState/SetupState/ConstructionState/TrainPlacementState/SimulationState, `SimEvent` + input layer, keyboard shortcut mappings, simulation/construction/train-placement targets and controllers, and CameraController; added fixture-backed states/targets/controllers suites (24 tests), including target resolution against `interaction.json`; normalized `-0` in `Direction.opposite` and fixed Python floor-mod precision in `Time`; full test suite (87 tests), `npm run check`, and `npm run build` pass.
 - 06 renderer/draw utils: ported Canvas 2D `Renderer` (DPR canvas init, primitives, text, cached/smooth images, clip, alpha overlay), `IconLoader` (/icons URL normalization, white alpha tint, path cache), and `grid`/`tracks`/`nodes`/`lines`/`signal`/`station`/`train` draw helpers plus `lib/color.ts`; added mock-context `tests/draw_utils.test.ts` (27 tests) covering all edge actions, platform offsets, dotted/tunnel geometry, grid, station, signal, train lighten/locomotive/wrap cases and icon loading; `npm test -- tests/draw_utils.test.ts`, `npm run check`, and `npm run build` pass.
+- 07 app shell/home/setup UI: added Svelte home screen (map manifest cards, create/open, load-error notice), fixed-step 20 FPS accumulator, canvas pointer/wheel/keyboard input plumbing, JSON manifest/open/save (blob/File System Access) and DOM alert/input/confirm modals, app controller/phase strategy (setup `trains.load_state()`, simulation transition start-time/reset/save-state/lock handling, Phase 08 placeholder), construction and train-placement common/tool views, and DOM overlays for top/mode/tool buttons, panels and zoom; added `tests/app_io.test.ts` (11 tests) for open/save, manifest fetch/load, setup IO/confirm flows and fixed-step accumulator. Acceptance `npm test -- tests/app_io.test.ts && npm test && npm run check && npm run build` passes (125 tests total, 0 check errors, build succeeds).
