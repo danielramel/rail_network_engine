@@ -377,7 +377,6 @@ button:disabled {
 .setup-overlay .panel,
 .setup-overlay .start-button,
 .setup-overlay .zoom-button,
-.setup-overlay .simulation-placeholder,
 .setup-overlay .construction-buttons,
 .setup-overlay .train-placement-buttons {
   pointer-events: auto;
@@ -644,36 +643,6 @@ button:disabled {
   margin: 18px 0 0;
   text-align: center;
   font-size: 16px;
-}
-
-.simulation-placeholder {
-  position: absolute;
-  left: 50%;
-  top: 90px;
-  transform: translateX(-50%);
-  padding: 16px 24px;
-  border: 2px solid #fff;
-  border-radius: 12px;
-  background: rgba(0, 0, 0, 0.85);
-  text-align: center;
-}
-
-.simulation-placeholder h2 {
-  margin: 0 0 6px;
-  font-size: 20px;
-}
-
-.simulation-placeholder p {
-  margin: 0 0 12px;
-  color: #d1d5db;
-}
-
-.placeholder-button {
-  padding: 8px 14px;
-  border: 1px solid #fff;
-  border-radius: 6px;
-  background: #111827;
-  color: #fff;
 }
 
 /* ---------- Simulation overlay (logical 1600x900 layering) ---------- */

@@ -52,7 +52,7 @@ function collide_rect(
 
 /**
  * Pure TS model for the simulation time control buttons and shortcuts.
- * Layout mirrors the Pygame button grid in time_control_buttons.py.
+ * Layout mirrors the desktop button grid in time_control_buttons.py.
  */
 export class TimeControlButtons {
   readonly time_control_state: TimeControlState;

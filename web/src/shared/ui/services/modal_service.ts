@@ -21,8 +21,8 @@ export interface ActionConfirmState {
 }
 
 /**
- * DOM/Svelte-backed replacement for Pygame AlertComponent / InputComponent
- * and the tkinter confirmation dialogs. Components subscribe to the stores
+ * DOM/Svelte-backed replacement for the desktop AlertComponent / InputComponent
+ * and confirmation dialogs. Components subscribe to the stores
  * rendered by ModalHost.svelte.
  */
 export class ModalService {

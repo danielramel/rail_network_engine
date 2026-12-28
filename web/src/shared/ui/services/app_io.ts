@@ -216,7 +216,7 @@ async function save_with_picker(
 }
 
 /**
- * File/dialog abstraction mirroring the tkinter utilities in
+ * File/dialog abstraction mirroring the desktop utilities in
  * shared/ui/utils/file_dialog.py plus save_file/mark_as_saved handling.
  */
 export interface SetupFileIO {

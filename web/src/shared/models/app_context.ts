@@ -4,7 +4,7 @@ import type { RailwaySystem } from '../../core/models/railway/railway_system';
 export type InputRequestCallback = (value: string | null) => void;
 
 /**
- * Small UI-independent context passed to controllers in place of the pygame
+ * Small UI-independent context passed to controllers in place of the desktop
  * GraphicsContext. The alert sink is a plain callback; input request is
  * optional because not every controller needs text input.
  */

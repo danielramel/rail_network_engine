@@ -40,7 +40,7 @@ export function configure_canvas(
 }
 
 /**
- * Thin Canvas 2D wrapper mirroring the pygame drawing primitives used by the
+ * Thin Canvas 2D wrapper mirroring the drawing primitives used by the
  * desktop reference. Coordinates and sizes are always logical (1600x900)
  * pixels; the DPR transform is installed exclusively by configure_canvas().
  */
