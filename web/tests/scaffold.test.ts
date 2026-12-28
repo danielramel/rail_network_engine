@@ -16,9 +16,9 @@ function readManifest(): ManifestEntry[] {
 }
 
 describe('synced assets', () => {
-  it('copies the map manifest with all 11 maps', () => {
+  it('copies the map manifest with all 9 maps', () => {
     const manifest = readManifest();
-    expect(manifest).toHaveLength(11);
+    expect(manifest).toHaveLength(9);
   });
 
   it('encodes the accented map name and URL', () => {
@@ -35,7 +35,7 @@ describe('synced assets', () => {
     expect(titles['Duna-alagút.json']).toBe('Duna-Alagút');
     expect(titles['30a.json']).toBe('30A');
     expect(titles['Budapest-Esztergom.json']).toBe('Budapest-Esztergom');
-    expect(titles['kelenfold 2.json']).toBe('Kelenfold 2');
+    expect(titles['kelenfold.json']).toBe('Kelenfold');
   });
 
   it('is sorted by name and maps every url to an existing file', () => {

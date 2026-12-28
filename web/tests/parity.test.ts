@@ -115,27 +115,13 @@ describe('golden fixture parity', () => {
     }).toEqual(fixture.time_control_modes);
   });
 
-  it('records the legacy Krakow map as an expected load failure', () => {
-    const fixture = readFixture<{
-      maps: Record<
-        string,
-        {
-          load_ok: boolean;
-          error?: { ok?: boolean; error_type?: string; error?: string };
-        }
-      >;
-    }>('maps.json');
-    expect(Object.keys(fixture.maps)).toHaveLength(11);
-    const krakow = fixture.maps['Krakow.json'];
-    expect(krakow).toBeDefined();
-    expect(krakow.load_ok).toBe(false);
-    expect(krakow.error?.ok).toBe(false);
-    expect(krakow.error?.error_type).toBeTruthy();
-    expect(krakow.error?.error).toBeTruthy();
+  it('records all reference maps as loadable', () => {
+    const fixture = readFixture<{ maps: Record<string, { load_ok: boolean }> }>(
+      'maps.json',
+    );
+    expect(Object.keys(fixture.maps)).toHaveLength(9);
     for (const [name, entry] of Object.entries(fixture.maps)) {
-      if (name !== 'Krakow.json') {
-        expect(entry.load_ok, `${name} load_ok`).toBe(true);
-      }
+      expect(entry.load_ok, `${name} load_ok`).toBe(true);
     }
   });
 

@@ -87,20 +87,12 @@ and builds `web/` on every push to `main`, then publishes `web/dist/` to GitHub
 Pages. In the repository settings, set **Pages → Build and deployment → Source**
 to **GitHub Actions**.
 
-## Known legacy map
-
-`assets/maps/Krakow.json` uses the old `schedule_repository` format and fails
-to load in the Python reference (expected `TypeError`: `string indices must be
-integers, not 'str'`). This behavior is recorded as `load_ok: false` in
-`web/fixtures/maps.json`; the web app intentionally does not add support for
-that legacy format. Selecting it shows the load-error notice.
-
 ## Python reference cross-check
 
 The round-trip tests in `web/tests/maps.test.ts` verify that every valid map in
 `web/assets/maps/` loads in the web port and saves to the canonical document
 shape expected by the reference. In the original repository, the web save path
-was also cross-checked manually against the Python reference: all 10 loadable maps were loaded in the web app,
+was also cross-checked manually against the Python reference: all 9 maps were loaded in the web app,
 serialized with `serialize_railway()`, and each resulting JSON document was
 loaded with `RailwaySystem.replace_from_dict()` in the reference (which mutates
 its input dict, so pass a deep copy). After `normalize_saved()` from
@@ -132,6 +124,5 @@ Before a release, verify these interactive flows in a browser:
 - Map icons and maps are served from public asset paths resolved against the
   Vite base (`/maps`, `/icons` by default in dev; `/rail_network_engine/maps`,
   `/rail_network_engine/icons` in production builds).
-- `maps/Krakow.json` remains unsupported legacy data.
 - Timetable editing is implemented with DOM/Svelte dialogs; screenshot/pixel
   comparison against the desktop UI is not part of the automated suite.

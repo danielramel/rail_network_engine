@@ -463,69 +463,6 @@
         "trains": 4
       }
     },
-    "Krakow.json": {
-      "error": {
-        "error": "string indices must be integers, not 'str'",
-        "error_type": "TypeError",
-        "ok": false
-      },
-      "file": "Krakow.json",
-      "load_ok": false,
-      "source_counts": {
-        "edges": 222,
-        "nodes": 220,
-        "signals": 36,
-        "timetables": 0,
-        "trains": 0
-      },
-      "source_keys": [
-        "graph",
-        "schedule_repository",
-        "signal_repository",
-        "station_repository"
-      ]
-    },
-    "kelenfold 2.json": {
-      "file": "kelenfold 2.json",
-      "load_ok": true,
-      "reload_ok": true,
-      "reload_summary_matches": true,
-      "save_key_count": 5,
-      "saved_sha256": "819f303c230309117094a067ffa25cfbd87ff393e87c1b4649561090bde4a157",
-      "source_counts": {
-        "edges": 336,
-        "nodes": 350,
-        "signals": 0,
-        "timetables": 0,
-        "trains": 0
-      },
-      "source_keys": [
-        "graph",
-        "signal_repository",
-        "station_repository",
-        "timetable_repository",
-        "train_repository"
-      ],
-      "summary": {
-        "edge_length_sum": 16800,
-        "edge_speed_sum": 26880,
-        "edges": 336,
-        "graph_middle": {
-          "x": 2.0,
-          "y": -5.5
-        },
-        "is_saved": true,
-        "junctions_count": 0,
-        "nodes": 350,
-        "signals": 0,
-        "station_names": [],
-        "stations": 0,
-        "timetable_codes": [],
-        "timetables": 0,
-        "train_ids": [],
-        "trains": 0
-      }
-    },
     "kelenfold.json": {
       "file": "kelenfold.json",
       "load_ok": true,
