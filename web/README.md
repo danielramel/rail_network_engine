@@ -66,9 +66,9 @@ static: map files are not bundled into the JS chunk; `dist/maps/index.json` is
 fetched first and only the selected map is fetched from `/maps/<name>`, while
 icons are loaded from `/icons/...`.
 
-Production builds use the Vite `base` `/timetable_simulator/` so the app works
+Production builds use the Vite `base` `/rail_network_engine/` so the app works
 as a GitHub Pages project site at
-`https://danielramel.github.io/timetable_simulator/`. Asset and manifest URLs
+`https://danielramel.github.io/rail_network_engine/`. Asset and manifest URLs
 are resolved against `import.meta.env.BASE_URL` at runtime, so they follow the
 configured base. Dev and test runs keep the root base (`/`). If the repository
 is renamed, a custom domain is used, or the site is hosted at the root, update
@@ -122,8 +122,8 @@ Before a release, verify these interactive flows in a browser:
 ## Known limitations
 
 - Map icons and maps are served from public asset paths resolved against the
-  Vite base (`/maps`, `/icons` by default in dev; `/timetable_simulator/maps`,
-  `/timetable_simulator/icons` in production builds).
+  Vite base (`/maps`, `/icons` by default in dev; `/rail_network_engine/maps`,
+  `/rail_network_engine/icons` in production builds).
 - `maps/Krakow.json` remains unsupported legacy data.
 - Timetable editing is implemented with DOM/Svelte dialogs; screenshot/pixel
   comparison against the desktop UI is not part of the automated suite.

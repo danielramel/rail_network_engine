@@ -3,8 +3,8 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 
 export default defineConfig(({ command }) => ({
   // Production builds target the GitHub Pages project site at
-  // https://<user>.github.io/timetable_simulator/. Dev/test keep the root base.
-  base: command === 'build' ? '/timetable_simulator/' : '/',
+  // https://<user>.github.io/rail_network_engine/. Dev/test keep the root base.
+  base: command === 'build' ? '/rail_network_engine/' : '/',
   plugins: [svelte()],
   test: {
     environment: 'node',
