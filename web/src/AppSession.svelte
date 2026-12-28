@@ -11,6 +11,9 @@
   import { Position } from './core/models/geometry/position';
   import type { RailwaySystem } from './core/models/railway/railway_system';
   import SetupOverlay from './modules/setup/ui/SetupOverlay.svelte';
+  import SimulationOverlay from './modules/simulation/ui/SimulationOverlay.svelte';
+  import TimetableWindow from './modules/timetable/ui/TimetableWindow.svelte';
+  import TimetableEditorModal from './modules/timetable/ui/TimetableEditorModal.svelte';
   import {
     AppController,
     type AppUiSnapshot,
@@ -30,6 +33,7 @@
   let controller: AppController | null = null;
   let snapshot: AppUiSnapshot | null = null;
   let ui_scale = 1;
+  $: timetable_state = snapshot?.timetable ?? null;
 
   const modal = new ModalService();
   const loop = new FixedStepLoop(Config.FPS, 5);
@@ -282,17 +286,17 @@
       {#if snapshot.phase === AppPhase.SETUP}
         <SetupOverlay {controller} {snapshot} />
       {:else}
-        <div class="simulation-placeholder">
-          <h2>Simulation mode</h2>
-          <p>Simulation controls and timetable UI arrive in Phase 08.</p>
-          <button
-            type="button"
-            class="placeholder-button"
-            on:click={() => controller?.end_simulation()}
-          >
-            Return to setup
-          </button>
-        </div>
+        <SimulationOverlay {controller} {snapshot} />
+      {/if}
+
+      {#if timetable_state && timetable_state.window_open}
+        <TimetableWindow {controller} timetable={timetable_state} />
+      {/if}
+      {#if timetable_state && timetable_state.editor}
+        <TimetableEditorModal
+          {controller}
+          editor={timetable_state.editor}
+        />
       {/if}
     </div>
   {/if}

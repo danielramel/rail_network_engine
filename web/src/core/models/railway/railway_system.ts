@@ -42,9 +42,9 @@ export class RailwaySystem {
   private _pathfinder: PathFinder;
   private _signalling_service: SignallingService;
 
-  declare routes: {
-    return_start_time(timetable_code: string, start_time: number): void;
-  };
+  get routes(): TimetableRepository {
+    return this._timetable_repository;
+  }
 
   constructor() {
     this._graph_adapter = new GraphAdapter(() => this.mark_modified());

@@ -12,6 +12,14 @@ export interface ConfirmModalState {
   resolve: (value: boolean | null) => void;
 }
 
+export interface ActionConfirmState {
+  title: string;
+  message: string;
+  confirm_label: string;
+  cancel_label: string;
+  resolve: (value: boolean) => void;
+}
+
 /**
  * DOM/Svelte-backed replacement for Pygame AlertComponent / InputComponent
  * and the tkinter confirmation dialogs. Components subscribe to the stores
@@ -23,6 +31,8 @@ export class ModalService {
     writable<InputModalState | null>(null);
   readonly confirm: Writable<ConfirmModalState | null> =
     writable<ConfirmModalState | null>(null);
+  readonly action_confirm: Writable<ActionConfirmState | null> =
+    writable<ActionConfirmState | null>(null);
 
   show_alert(message: string): void {
     this.alert.set(message);
@@ -79,11 +89,38 @@ export class ModalService {
     state.resolve(value);
   }
 
+  confirm_action(
+    title: string,
+    message: string,
+    confirm_label = 'Yes',
+    cancel_label = 'No',
+  ): Promise<boolean> {
+    return new Promise<boolean>((resolve) => {
+      this.action_confirm.set({
+        title,
+        message,
+        confirm_label,
+        cancel_label,
+        resolve,
+      });
+    });
+  }
+
+  resolve_action_confirm(value: boolean): void {
+    const state = get(this.action_confirm);
+    if (state === null) {
+      return;
+    }
+    this.action_confirm.set(null);
+    state.resolve(value);
+  }
+
   get is_open(): boolean {
     return (
       get(this.alert) !== null ||
       get(this.input) !== null ||
-      get(this.confirm) !== null
+      get(this.confirm) !== null ||
+      get(this.action_confirm) !== null
     );
   }
 }

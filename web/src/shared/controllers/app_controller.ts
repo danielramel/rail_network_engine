@@ -5,6 +5,7 @@ import type { Renderer } from '../../core/graphics/renderer';
 import { InputState } from '../../core/input';
 import type { SimEvent } from '../../core/models/event';
 import type { RailwaySystem } from '../../core/models/railway/railway_system';
+import type { TimeControlAction } from '../../core/config/keyboard_shortcuts';
 import { ConstructionMode } from '../../modules/setup/construction/construction_mode';
 import {
   ConstructionTool,
@@ -17,6 +18,11 @@ import type { TrainPlacementState } from '../../modules/setup/train_placement/mo
 import {
   TrainPlacementTool,
 } from '../../modules/setup/train_placement/models/train_placement_state';
+import type { SimulationMode } from '../../modules/simulation/simulation_mode';
+import type { SimulationUiSnapshot } from '../../modules/simulation/simulation_mode';
+import type { TimetableManager } from '../../modules/timetable/timetable_manager';
+import type { TimetableUiSnapshot } from '../../modules/timetable/timetable_manager';
+import type { TimetableEditor } from '../../modules/timetable/timetable_editor';
 import { AppPhase, AppState } from '../models/app_state';
 import type { AppContext } from '../models/app_context';
 import {
@@ -50,6 +56,8 @@ export interface AppUiSnapshot {
   setup_view: SetupView;
   construction: ConstructionUiState | null;
   train_placement: TrainPlacementUiState | null;
+  simulation: SimulationUiSnapshot | null;
+  timetable: TimetableUiSnapshot | null;
   zoom_percent: number;
   zoom_visible: boolean;
   is_saved: boolean;
@@ -149,7 +157,10 @@ export class AppController {
     try {
       this.renderer.fill(Color.BLACK);
       this.input.update_pointer(this.input.screen_pos);
-      this._phase_strategy.render(this.input.world_pos);
+      this._phase_strategy.render(
+        this.input.world_pos,
+        this.input.shift,
+      );
     } catch (error) {
       console.error('Render error:', error);
     }
@@ -313,6 +324,203 @@ export class AppController {
     }
   }
 
+  private _timetable_manager(): TimetableManager | null {
+    return this._setup_mode()?.timetable_manager ?? null;
+  }
+
+  private _timetable_editor(): TimetableEditor | null {
+    return this._timetable_manager()?.editor ?? null;
+  }
+
+  close_timetable(): void {
+    this._timetable_manager()?.close_window();
+  }
+
+  toggle_timetable_row(index: number): void {
+    this._timetable_manager()?.toggle_row(index);
+  }
+
+  open_add_timetable(): void {
+    this._timetable_manager()?.open_add_editor();
+  }
+
+  open_edit_timetable(index: number): void {
+    this._timetable_manager()?.open_edit_editor(index);
+  }
+
+  close_timetable_editor(): void {
+    this._timetable_manager()?.close_editor();
+  }
+
+  set_timetable_editor_code(value: string): void {
+    const editor = this._timetable_editor();
+    if (editor !== null) {
+      editor.code = value;
+    }
+  }
+
+  set_timetable_editor_color(value: string): void {
+    const editor = this._timetable_editor();
+    if (editor !== null) {
+      editor.color = value;
+    }
+  }
+
+  set_timetable_editor_first_train_time(value: string): void {
+    const editor = this._timetable_editor();
+    if (editor !== null) {
+      editor.first_train_time = value;
+    }
+  }
+
+  set_timetable_editor_last_train_time(value: string): void {
+    const editor = this._timetable_editor();
+    if (editor !== null) {
+      editor.last_train_time = value;
+    }
+  }
+
+  set_timetable_editor_frequency(value: number): void {
+    const editor = this._timetable_editor();
+    if (editor !== null) {
+      editor.frequency = value;
+    }
+  }
+
+  select_timetable_editor_row(index: number): void {
+    const editor = this._timetable_editor();
+    editor?.on_cell_clicked(index, 0);
+  }
+
+  add_timetable_editor_row(): void {
+    this._timetable_editor()?.add_row_clicked();
+  }
+
+  remove_timetable_editor_row(): void {
+    const message = this._timetable_editor()?.remove_selected_row() ?? null;
+    if (message !== null) {
+      this.modal.show_alert(message.message);
+    }
+  }
+
+  set_timetable_editor_station(index: number, station_id: number | null): void {
+    const editor = this._timetable_editor();
+    if (editor !== null && editor.rows[index] !== undefined) {
+      editor.rows[index].station_id = station_id;
+    }
+  }
+
+  set_timetable_editor_travel_time(index: number, value: number): void {
+    const editor = this._timetable_editor();
+    if (editor !== null && editor.rows[index] !== undefined) {
+      editor.rows[index].travel_time = value;
+    }
+  }
+
+  set_timetable_editor_stop_time(index: number, value: number): void {
+    const editor = this._timetable_editor();
+    if (editor !== null && editor.rows[index] !== undefined) {
+      editor.rows[index].stop_time = value;
+    }
+  }
+
+  submit_timetable_editor(): boolean {
+    const manager = this._timetable_manager();
+    if (manager === null) {
+      return false;
+    }
+    const error = manager.validate_editor();
+    if (error !== null) {
+      this.modal.show_alert(error.message);
+      return false;
+    }
+    manager.commit_editor();
+    return true;
+  }
+
+  async delete_timetable(index: number): Promise<void> {
+    const manager = this._timetable_manager();
+    if (manager === null) {
+      return;
+    }
+    const timetable = this.railway.timetables.get(index);
+    const confirmed = await this.modal.confirm_action(
+      'Delete timetable',
+      `Are you sure you want to delete timetable '${timetable.code}'?`,
+    );
+    if (confirmed) {
+      this._timetable_manager()?.delete_timetable(index);
+    }
+  }
+
+  private _simulation(): SimulationMode | null {
+    return this._phase_strategy.simulation_mode;
+  }
+
+  set_time_control_mode(action: TimeControlAction): void {
+    this._simulation()?.set_time_control_mode(action);
+  }
+
+  async request_end_simulation(): Promise<void> {
+    const confirmed = await this.modal.confirm_action(
+      'End Simulation',
+      'Are you sure you want to end the simulation?\n\nAll progress will be lost.',
+    );
+    if (confirmed) {
+      this.app_state.end_simulation();
+    }
+  }
+
+  simulation_select_train(train_id: number): void {
+    this._simulation()?.select_train(train_id);
+  }
+
+  simulation_close_panel(train_id: number): void {
+    this._simulation()?.close_panel(train_id);
+  }
+
+  simulation_start_train(train_id: number): void {
+    this._simulation()?.start_train(train_id);
+  }
+
+  simulation_shutdown_train(train_id: number): void {
+    this._simulation()?.shutdown_train(train_id);
+  }
+
+  simulation_reverse_train(train_id: number): void {
+    this._simulation()?.reverse_train(train_id);
+  }
+
+  simulation_remove_schedule(train_id: number): void {
+    this._simulation()?.remove_schedule(train_id);
+  }
+
+  simulation_open_schedule_selector(train_id: number): void {
+    this._simulation()?.open_schedule_selector(train_id);
+  }
+
+  simulation_select_schedule_timetable(
+    train_id: number,
+    index: number,
+  ): void {
+    this._simulation()?.select_schedule_timetable(train_id, index);
+  }
+
+  simulation_select_schedule_start_time(
+    train_id: number,
+    minutes: number | null,
+  ): void {
+    this._simulation()?.select_schedule_start_time(train_id, minutes);
+  }
+
+  simulation_confirm_schedule(train_id: number): void {
+    this._simulation()?.confirm_schedule(train_id);
+  }
+
+  simulation_cancel_schedule_selector(train_id: number): void {
+    this._simulation()?.cancel_schedule_selector(train_id);
+  }
+
   start_simulation(): void {
     this.app_state.start_simulation();
   }
@@ -351,11 +559,15 @@ export class AppController {
     }
 
     const now = this._now();
+    const timetable_manager = setup?.timetable_manager ?? null;
     return {
       phase: this.app_state.phase,
       setup_view,
       construction,
       train_placement,
+      simulation: this._phase_strategy.simulation_mode?.get_ui_snapshot() ?? null,
+      timetable:
+        timetable_manager === null ? null : timetable_manager.snapshot(),
       zoom_percent: Math.trunc(this.camera.scale * 100),
       zoom_visible: !this.camera.is_reset(),
       is_saved: this.railway.is_saved,

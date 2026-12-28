@@ -14,6 +14,7 @@ import { ConstructionMode } from './construction/construction_mode';
 import { TrainPlacementMode } from './train_placement/train_placement_mode';
 import { SetupState, SetupView } from './setup_state';
 import { SetupModeStrategy } from './setup_mode_strategy';
+import { TimetableManager } from '../timetable/timetable_manager';
 
 function error_message(error: unknown): string {
   if (error instanceof Error) {
@@ -40,6 +41,7 @@ function default_save_name(filepath: string | null): string {
 export class SetupMode {
   readonly setup_state: SetupState;
   readonly strategy: SetupModeStrategy;
+  readonly timetable_manager: TimetableManager;
   private readonly _app_state: AppState;
   private readonly _railway: RailwaySystem;
   private readonly _context: AppContext;
@@ -66,6 +68,7 @@ export class SetupMode {
       context,
       renderer,
     );
+    this.timetable_manager = new TimetableManager(railway);
 
     this._railway.trains.load_state();
   }
@@ -138,7 +141,7 @@ export class SetupMode {
   }
 
   open_timetable(): void {
-    this._context.show_alert('Timetable editor will be available in Phase 08.');
+    this.timetable_manager.open_window();
   }
 
   async save(dialog = false): Promise<boolean> {

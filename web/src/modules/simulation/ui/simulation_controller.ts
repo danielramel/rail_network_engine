@@ -1,3 +1,4 @@
+import type { Renderer } from '../../../core/graphics/renderer';
 import { SimEventType, type SimEvent } from '../../../core/models/event';
 import type { Node } from '../../../core/models/geometry/node';
 import type { Position } from '../../../core/models/geometry/position';
@@ -5,6 +6,7 @@ import type { RailwaySystem } from '../../../core/models/railway/railway_system'
 import type { Signal } from '../../../core/models/signal';
 import type { AppContext } from '../../../shared/models/app_context';
 import { SimulationState } from '../models/simulation_state';
+import { SimulationView } from './simulation_view';
 import {
   SimulationTargetType,
   find_simulation_target,
@@ -13,6 +15,7 @@ import {
 export class SimulationController {
   static readonly handled_events = [SimEventType.MOUSEBUTTONUP];
 
+  readonly view: SimulationView | null;
   private readonly _state: SimulationState;
   private readonly _railway: RailwaySystem;
   private readonly _context: AppContext;
@@ -21,10 +24,20 @@ export class SimulationController {
     railway: RailwaySystem,
     simulation_state: SimulationState,
     context: AppContext,
+    renderer?: Renderer,
   ) {
     this._state = simulation_state;
     this._railway = railway;
     this._context = context;
+    this.view =
+      renderer === undefined
+        ? null
+        : new SimulationView(
+            railway,
+            simulation_state,
+            renderer,
+            context.camera,
+          );
   }
 
   handle_event(event: SimEvent): boolean {
@@ -124,8 +137,8 @@ export class SimulationController {
     }
   }
 
-  render(_screen_pos: Position | null): void {
-    // Rendering is provided by the view layer in a later phase.
+  render(world_pos: Position | null, shift_pressed = false): void {
+    this.view?.render(world_pos, shift_pressed);
   }
 
   tick(): void {
