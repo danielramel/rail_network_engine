@@ -3,7 +3,7 @@
 ## Phases
 
 - [x] 00-python-fixtures.md
-- [ ] 01-scaffold.md
+- [x] 01-scaffold.md
 - [ ] 02-geometry-config-camera.md
 - [ ] 03-models-graph-repositories.md
 - [ ] 04-services-train-railway.md
@@ -15,7 +15,7 @@
 
 ## Current phase
 
-`01-scaffold.md`
+`02-geometry-config-camera.md`
 
 ## Decisions
 
@@ -32,3 +32,4 @@
 ## Phase log
 
 - 00 fixtures: generated `geometry.json`, `config.json`, `operations.json`, `maps.json`, `interaction.json` via `MIGRATION/scripts/dump_fixtures.py`; verified byte-identical on rerun.
+- 01 scaffold: completed Vite + Svelte 5 + TS strict + Vitest scaffold, `web/scripts/sync_assets.mjs` (11 maps + recursive icons + manifest), fixed 1600x900 DPR-aware canvas shell, and scaffold asset tests; `npm install`, `sync-assets`, `test`, `check`, and `build` all pass.
