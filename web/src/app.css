@@ -76,7 +76,7 @@ button:disabled {
 
 .app-shell {
   display: grid;
-  grid-template-rows: 50px minmax(0, 1fr) 28px;
+  grid-template-rows: 50px minmax(0, 1fr);
   width: 100%;
   height: 100%;
   min-width: 0;
@@ -118,6 +118,25 @@ button:disabled {
   box-shadow: 0 2px 8px rgba(45, 212, 191, 0.22);
 }
 
+.app-logo-button {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    filter 120ms ease;
+}
+
+.app-logo-button:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 3px 12px rgba(45, 212, 191, 0.4);
+}
+
+.app-logo-button:active {
+  transform: scale(0.96);
+}
+
 .app-brand-text {
   display: flex;
   flex-direction: column;
@@ -125,18 +144,13 @@ button:disabled {
   min-width: 0;
 }
 
-.app-name {
-  font-size: 13px;
+.app-project {
+  max-width: 360px;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: 0.01em;
-  white-space: nowrap;
-}
-
-.app-project {
-  max-width: 230px;
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 11px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -459,11 +473,19 @@ button:disabled {
 /* ---------- Canvas viewport ---------- */
 
 .viewport {
+  position: relative;
   display: flex;
   flex: 1 1 auto;
   min-width: 0;
   min-height: 0;
   padding: 14px;
+}
+
+.viewport-zoom {
+  position: absolute;
+  right: 26px;
+  bottom: 26px;
+  z-index: 5;
 }
 
 .viewport-surface {
@@ -916,35 +938,6 @@ button:disabled {
 .train-change-schedule-button,
 .train-remove-schedule-button {
   flex-basis: 100%;
-}
-
-/* ---------- Status bar ---------- */
-
-.status-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-width: 0;
-  padding: 0 12px;
-  background: #0c0f14;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 10.5px;
-  letter-spacing: 0.01em;
-}
-
-.status-hint {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.status-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: none;
 }
 
 .zoom-button {
@@ -1791,7 +1784,7 @@ button:disabled {
   }
 
   .app-project {
-    max-width: 150px;
+    max-width: 200px;
   }
 
   .topbar-button {

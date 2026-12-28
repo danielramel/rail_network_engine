@@ -58,16 +58,6 @@
     <span>Open</span>
   </button>
 
-  <button
-    type="button"
-    class="topbar-button exit-button"
-    title="Exit to home"
-    onclick={() => void controller.exit()}
-  >
-    <img src={icon_url(ICON_PATHS.EXIT)} alt="" draggable="false" />
-    <span>Exit</span>
-  </button>
-
   <div class="topbar-divider" aria-hidden="true"></div>
 
   <button

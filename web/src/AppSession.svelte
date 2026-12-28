@@ -15,7 +15,6 @@
   import { SetupView } from './modules/setup/setup_state';
   import SetupSidebar from './modules/setup/ui/SetupSidebar.svelte';
   import SetupTopbar from './modules/setup/ui/SetupTopbar.svelte';
-  import { TimeControlMode } from './modules/simulation/models/simulation_state';
   import EndSimulationButton from './modules/simulation/ui/EndSimulationButton.svelte';
   import SimulationInspector from './modules/simulation/ui/SimulationInspector.svelte';
   import TimeControlButtons from './modules/simulation/ui/TimeControlButtons.svelte';
@@ -37,10 +36,12 @@
   let {
     initial_railway,
     filepath,
+    map_title = null,
     on_exit,
   }: {
     initial_railway: RailwaySystem;
     filepath: string | null;
+    map_title?: string | null;
     on_exit: () => void;
   } = $props();
 
@@ -64,35 +65,36 @@
   const simulation_state = $derived(snapshot?.simulation ?? null);
 
   const project_name = $derived.by(() => {
+    if (map_title) {
+      return map_title;
+    }
     if (!filepath) {
       return 'Untitled project';
     }
     const filename = filepath.split('/').pop() ?? filepath;
     try {
-      return decodeURIComponent(filename);
+      return decodeURIComponent(filename).replace(/\.json$/i, '');
     } catch {
-      return filename;
+      return filename.replace(/\.json$/i, '');
     }
   });
 
-  const status_hint = $derived.by(() => {
+  $effect(() => {
+    if (typeof document !== 'undefined') {
+      document.title = `${project_name} · Rail Simulator`;
+    }
+  });
+
+  function handle_exit(): void {
     if (!snapshot) {
-      return 'Loading workspace…';
+      return;
     }
     if (snapshot.phase === AppPhase.SETUP) {
-      if (snapshot.setup_view === SetupView.CONSTRUCTION) {
-        return snapshot.construction?.tool === null
-          ? 'Construction · Select a tool'
-          : 'Construction';
-      }
-      return snapshot.train_placement?.tool === null
-        ? 'Train placement · Select a tool'
-        : 'Train placement';
+      void controller?.exit();
+    } else {
+      on_exit();
     }
-    return snapshot.simulation?.mode === TimeControlMode.PAUSE
-      ? 'Simulation · Paused'
-      : 'Simulation · Running';
-  });
+  }
 
   function to_logical(client_x: number, client_y: number): Position {
     if (!canvas) {
@@ -336,9 +338,16 @@
 <div class="app-shell">
   <header class="app-bar">
     <div class="app-brand">
-      <span class="app-logo" aria-hidden="true">RS</span>
+      <button
+        type="button"
+        class="app-logo app-logo-button"
+        title="Exit to home"
+        aria-label="Exit to home"
+        onclick={handle_exit}
+      >
+        RS
+      </button>
       <div class="app-brand-text">
-        <span class="app-name">Rail Simulator</span>
         <span class="app-project" title={project_name}>{project_name}</span>
       </div>
     </div>
@@ -401,6 +410,14 @@
           ></canvas>
         </div>
       </div>
+      {#if snapshot?.zoom_visible}
+        <div class="viewport-zoom">
+          <ZoomButton
+            percent={snapshot.zoom_percent}
+            on_reset={() => controller?.reset_camera()}
+          />
+        </div>
+      {/if}
     </main>
 
     <aside class="inspector">
@@ -418,18 +435,6 @@
       {/if}
     </aside>
   </div>
-
-  <footer class="status-bar">
-    <span class="status-hint">{status_hint}</span>
-    <span class="status-right">
-      {#if snapshot?.zoom_visible}
-        <ZoomButton
-          percent={snapshot.zoom_percent}
-          on_reset={() => controller?.reset_camera()}
-        />
-      {/if}
-    </span>
-  </footer>
 </div>
 
 {#if controller && snapshot}

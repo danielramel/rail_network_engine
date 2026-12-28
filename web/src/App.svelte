@@ -31,6 +31,7 @@
   let home_alert = $state<string | null>(null);
   let manifest_cache: MapManifestEntry[] | null = null;
   let active_map_slug: string | null = null;
+  let active_map_title = $state<string | null>(null);
   let route_request = 0;
 
   async function get_manifest(): Promise<MapManifestEntry[]> {
@@ -59,6 +60,7 @@
     initial_railway = null;
     filepath = null;
     active_map_slug = null;
+    active_map_title = null;
     session_key += 1;
     if (message) {
       home_alert = message;
@@ -78,12 +80,14 @@
     if (map_entry !== null) {
       window.history.pushState(null, '', map_path(map_entry));
       active_map_slug = map_slug(map_entry.name);
+      active_map_title = map_entry.title;
     } else {
       const url = home_url();
       if (window.location.pathname !== url) {
         window.history.replaceState(null, '', url);
       }
       active_map_slug = null;
+      active_map_title = null;
     }
     enter_session(railway, new_filepath);
   }
@@ -102,6 +106,7 @@
     initial_railway = null;
     filepath = null;
     active_map_slug = null;
+    active_map_title = null;
     session_key += 1;
 
     let manifest: MapManifestEntry[];
@@ -144,6 +149,7 @@
       window.history.replaceState(null, '', url);
     }
     active_map_slug = map_slug(entry.name);
+    active_map_title = entry.title;
     enter_session(railway, entry.url);
   }
 
@@ -167,6 +173,17 @@
   function on_popstate(): void {
     void apply_route(current_app_route());
   }
+
+  $effect(() => {
+    if (typeof document === 'undefined') {
+      return;
+    }
+    if (view === 'loading') {
+      document.title = 'Loading map… · Rail Simulator';
+    } else if (view === 'home') {
+      document.title = 'Rail Simulator';
+    }
+  });
 
   onMount(() => {
     window.addEventListener('popstate', on_popstate);
@@ -193,6 +210,7 @@
     <AppSession
       {initial_railway}
       {filepath}
+      map_title={active_map_title}
       on_exit={exit_session}
     />
   {/key}
