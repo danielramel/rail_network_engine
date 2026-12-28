@@ -1,9 +1,17 @@
 <script lang="ts">
-  export let title: string;
-  export let message: string;
-  export let confirm_label = 'Yes';
-  export let cancel_label = 'No';
-  export let on_result: (value: boolean) => void;
+  let {
+    title,
+    message,
+    confirm_label = 'Yes',
+    cancel_label = 'No',
+    on_result,
+  }: {
+    title: string;
+    message: string;
+    confirm_label?: string;
+    cancel_label?: string;
+    on_result: (value: boolean) => void;
+  } = $props();
 
   function handle_key(event: KeyboardEvent): void {
     if (event.key === 'Escape') {
@@ -16,7 +24,7 @@
   }
 </script>
 
-<svelte:window on:keydown={handle_key} />
+<svelte:window onkeydown={handle_key} />
 
 <div class="modal-overlay" role="presentation">
   <div
@@ -28,10 +36,10 @@
     <h2>{title}</h2>
     <p>{message}</p>
     <div class="dialog-actions">
-      <button type="button" on:click={() => on_result(true)}>
+      <button type="button" onclick={() => on_result(true)}>
         {confirm_label}
       </button>
-      <button type="button" on:click={() => on_result(false)}>
+      <button type="button" onclick={() => on_result(false)}>
         {cancel_label}
       </button>
     </div>

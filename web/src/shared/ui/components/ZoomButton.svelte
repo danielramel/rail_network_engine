@@ -1,6 +1,11 @@
 <script lang="ts">
-  export let percent: number;
-  export let on_reset: () => void;
+  let {
+    percent,
+    on_reset,
+  }: {
+    percent: number;
+    on_reset: () => void;
+  } = $props();
 </script>
 
 <button
@@ -8,7 +13,7 @@
   class="zoom-button"
   title="Reset zoom"
   aria-label="Reset zoom"
-  on:click={on_reset}
+  onclick={on_reset}
 >
   {percent}%
 </button>

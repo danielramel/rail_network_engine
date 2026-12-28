@@ -4,8 +4,13 @@
   import type { AppController } from '../../../shared/controllers/app_controller';
   import type { TimetableEditorSnapshot } from '../timetable_editor';
 
-  export let controller: AppController;
-  export let editor: TimetableEditorSnapshot;
+  let {
+    controller,
+    editor,
+  }: {
+    controller: AppController;
+    editor: TimetableEditorSnapshot;
+  } = $props();
 
   function update_code(event: Event): void {
     controller.set_timetable_editor_code(
@@ -86,7 +91,7 @@
             value={editor.code}
             placeholder="Enter timetable code"
             autocomplete="off"
-            on:input={update_code}
+            oninput={update_code}
           />
         </label>
         <label class="color-field">
@@ -95,7 +100,7 @@
             class="color-swatch"
             style="background-color: {rgb(Color.get(editor.color))};"
           ></span>
-          <select value={editor.color} on:change={update_color}>
+          <select value={editor.color} onchange={update_color}>
             {#each editor.colors as color_name (color_name)}
               <option value={color_name}>{color_name}</option>
             {/each}
@@ -109,7 +114,7 @@
           <input
             type="time"
             value={editor.first_train_time}
-            on:input={update_first_train_time}
+            oninput={update_first_train_time}
           />
         </label>
         <label>
@@ -117,12 +122,12 @@
           <input
             type="time"
             value={editor.last_train_time}
-            on:input={update_last_train_time}
+            oninput={update_last_train_time}
           />
         </label>
         <label>
           Frequency:
-          <select value={editor.frequency} on:change={update_frequency}>
+          <select value={editor.frequency} onchange={update_frequency}>
             {#each editor.frequencies as frequency (frequency)}
               <option value={frequency}>{frequency}</option>
             {/each}
@@ -130,66 +135,70 @@
         </label>
       </div>
 
-      <table class="timetable-editor-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Station</th>
-            <th>Travel time</th>
-            <th>Stop time</th>
-            <th>Arrival Time</th>
-            <th>Departure Time</th>
-          </tr>
-        </thead>
-        <tbody>
-          {#each editor.rows as row, index (row.row_number)}
+      <div class="timetable-editor-table-wrap">
+        <table class="timetable-editor-table">
+          <thead>
             <tr>
-              <td
-                class="row-selector-cell"
-                class:selected-row={row.selected}
-                on:click={() => controller.select_timetable_editor_row(index)}
-              >
-                {row.indicator}
-              </td>
-              <td>
-                <select
-                  value={row.station_id === null ? '' : row.station_id}
-                  on:change={(event) => update_station(index, event)}
-                >
-                  <option value="">--</option>
-                  {#each editor.stations as station (station.id)}
-                    <option value={station.id}>{station.name}</option>
-                  {/each}
-                </select>
-              </td>
-              <td class="centered-cell">
-                {#if row.show_travel}
-                  <input
-                    type="number"
-                    min="0"
-                    max="999"
-                    value={row.travel_time ?? 0}
-                    on:input={(event) => update_travel_time(index, event)}
-                  />
-                {/if}
-              </td>
-              <td class="centered-cell">
-                {#if row.show_stop}
-                  <input
-                    type="number"
-                    min="0"
-                    max="999"
-                    value={row.stop_time ?? 0}
-                    on:input={(event) => update_stop_time(index, event)}
-                  />
-                {/if}
-              </td>
-              <td class="centered-cell">{row.arrival}</td>
-              <td class="centered-cell">{row.departure}</td>
+              <th>#</th>
+              <th>Station</th>
+              <th>Travel time</th>
+              <th>Stop time</th>
+              <th>Arrival Time</th>
+              <th>Departure Time</th>
             </tr>
-          {/each}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {#each editor.rows as row, index (row.row_number)}
+              <tr>
+                <td
+                  class={{
+                    'row-selector-cell': true,
+                    'selected-row': row.selected,
+                  }}
+                  onclick={() => controller.select_timetable_editor_row(index)}
+                >
+                  {row.indicator}
+                </td>
+                <td>
+                  <select
+                    value={row.station_id === null ? '' : row.station_id}
+                    onchange={(event) => update_station(index, event)}
+                  >
+                    <option value="">--</option>
+                    {#each editor.stations as station (station.id)}
+                      <option value={station.id}>{station.name}</option>
+                    {/each}
+                  </select>
+                </td>
+                <td class="centered-cell">
+                  {#if row.show_travel}
+                    <input
+                      type="number"
+                      min="0"
+                      max="999"
+                      value={row.travel_time ?? 0}
+                      oninput={(event) => update_travel_time(index, event)}
+                    />
+                  {/if}
+                </td>
+                <td class="centered-cell">
+                  {#if row.show_stop}
+                    <input
+                      type="number"
+                      min="0"
+                      max="999"
+                      value={row.stop_time ?? 0}
+                      oninput={(event) => update_stop_time(index, event)}
+                    />
+                  {/if}
+                </td>
+                <td class="centered-cell">{row.arrival}</td>
+                <td class="centered-cell">{row.departure}</td>
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
 
       <div class="timetable-editor-row-controls">
         <button
@@ -197,7 +206,7 @@
           class="row-add-button"
           title="Add station row below"
           aria-label="Add station row below"
-          on:click={() => controller.add_timetable_editor_row()}
+          onclick={() => controller.add_timetable_editor_row()}
         >
           +
         </button>
@@ -206,7 +215,7 @@
           class="row-remove-button"
           title="Remove selected station"
           aria-label="Remove selected station"
-          on:click={() => controller.remove_timetable_editor_row()}
+          onclick={() => controller.remove_timetable_editor_row()}
         >
           −
         </button>
@@ -216,14 +225,14 @@
         <button
           type="button"
           class="primary-button"
-          on:click={() => controller.submit_timetable_editor()}
+          onclick={() => controller.submit_timetable_editor()}
         >
           OK
         </button>
         <button
           type="button"
           class="secondary-button"
-          on:click={() => controller.close_timetable_editor()}
+          onclick={() => controller.close_timetable_editor()}
         >
           Cancel
         </button>

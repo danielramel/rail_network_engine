@@ -1,5 +1,5 @@
 <script lang="ts">
-  export let time_text: string;
+  let { time_text }: { time_text: string } = $props();
 </script>
 
 <div class="simulation-time-display" aria-label="Simulation time">

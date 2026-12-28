@@ -1,20 +1,22 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import ActionConfirmDialog from './ActionConfirmDialog.svelte';
   import AlertComponent from './AlertComponent.svelte';
   import ConfirmDialog from './ConfirmDialog.svelte';
   import InputComponent from './InputComponent.svelte';
   import type { ModalService } from '../services/modal_service';
 
-  export let modal: ModalService;
+  let { modal }: { modal: ModalService } = $props();
 
-  $: alert_store = modal.alert;
-  $: input_store = modal.input;
-  $: confirm_store = modal.confirm;
-  $: action_confirm_store = modal.action_confirm;
-  $: alert_message = $alert_store;
-  $: input_state = $input_store;
-  $: confirm_state = $confirm_store;
-  $: action_confirm_state = $action_confirm_store;
+  const alert_store = untrack(() => modal.alert);
+  const input_store = untrack(() => modal.input);
+  const confirm_store = untrack(() => modal.confirm);
+  const action_confirm_store = untrack(() => modal.action_confirm);
+
+  const alert_message = $derived($alert_store);
+  const input_state = $derived($input_store);
+  const confirm_state = $derived($confirm_store);
+  const action_confirm_state = $derived($action_confirm_store);
 </script>
 
 {#if alert_message !== null}

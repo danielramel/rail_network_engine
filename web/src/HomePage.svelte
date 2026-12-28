@@ -8,18 +8,24 @@
   } from './shared/ui/services/app_io';
   import { RailwaySystem } from './core/models/railway/railway_system';
 
-  export let on_start: (railway: RailwaySystem, filepath: string | null) => void;
-  export let alert: string | null = null;
-  export let on_dismiss_alert: () => void = () => {};
+  let {
+    on_start,
+    alert = null,
+    on_dismiss_alert = () => {},
+  }: {
+    on_start: (railway: RailwaySystem, filepath: string | null) => void;
+    alert?: string | null;
+    on_dismiss_alert?: () => void;
+  } = $props();
 
-  let maps: MapManifestEntry[] = [];
-  let loading = true;
-  let manifest_error: string | null = null;
-  let local_alert: string | null = null;
-  let loading_map: string | null = null;
-  let file_input: HTMLInputElement;
+  let maps = $state<MapManifestEntry[]>([]);
+  let loading = $state(true);
+  let manifest_error = $state<string | null>(null);
+  let local_alert = $state<string | null>(null);
+  let loading_map = $state<string | null>(null);
+  let file_input = $state<HTMLInputElement | null>(null);
 
-  $: alert_message = local_alert ?? alert;
+  const alert_message = $derived(local_alert ?? alert);
 
   onMount(async () => {
     try {
@@ -87,27 +93,28 @@
       loading_map = null;
     }
   }
-
-  function quit(): void {
-    local_alert = 'Close the browser tab to exit the simulator.';
-  }
 </script>
 
-<svelte:window on:keydown={handle_window_key} />
+<svelte:window onkeydown={handle_window_key} />
 
 <div class="home-screen">
   <header class="home-header">
-    <h1>Rail Simulator</h1>
-    <p>Plan railway networks, build infrastructure, and run simulations.</p>
+    <div class="home-brand">
+      <span class="app-logo" aria-hidden="true">RS</span>
+      <div>
+        <h1>Rail Simulator</h1>
+        <p>Plan railway networks, build infrastructure, and run simulations.</p>
+      </div>
+    </div>
   </header>
 
-  <div class="home-body">
+  <main class="home-body">
     <aside class="home-sidebar">
       <h2>Start a project</h2>
       <button
         type="button"
         class="home-button home-button-primary"
-        on:click={create_new}
+        onclick={create_new}
       >
         Create new project
       </button>
@@ -116,22 +123,18 @@
       <button
         type="button"
         class="home-button home-button-secondary"
-        on:click={open_existing}
+        onclick={open_existing}
       >
         Open existing project
       </button>
-      <p class="home-hint">Load a saved JSON project</p>
-
-      <button type="button" class="home-button home-button-quit" on:click={quit}>
-        Exit
-      </button>
+      <p class="home-hint">Load a saved JSON project from your computer</p>
 
       <input
         class="hidden-file-input"
         type="file"
         accept=".json,application/json"
         bind:this={file_input}
-        on:change={on_file_selected}
+        onchange={on_file_selected}
       />
     </aside>
 
@@ -159,22 +162,25 @@
           {#each maps as entry, index (entry.name)}
             <button
               type="button"
-              class="map-card"
+              class={{ 'map-card': true, loading: loading_map === entry.name }}
               disabled={loading_map !== null}
-              on:click={() => void choose_map(entry)}
+              onclick={() => void choose_map(entry)}
             >
               <span class="map-badge">{index + 1}</span>
               <span class="map-title">{entry.title}</span>
+              {#if loading_map === entry.name}
+                <span class="map-loading">Loading…</span>
+              {/if}
             </button>
           {/each}
         </div>
       {/if}
     </section>
-  </div>
+  </main>
 
   {#if alert_message !== null}
     <!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
-    <div class="modal-overlay home-alert-overlay" role="presentation" on:click={dismiss_alert}>
+    <div class="modal-overlay home-alert-overlay" role="presentation" onclick={dismiss_alert}>
       <div class="home-alert-box" role="alert">
         <h2>Notice</h2>
         <p>{alert_message}</p>

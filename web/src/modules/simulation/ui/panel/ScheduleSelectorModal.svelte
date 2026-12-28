@@ -3,11 +3,16 @@
   import type { AppController } from '../../../../shared/controllers/app_controller';
   import type { ScheduleSelectorModalSnapshot } from '../../simulation_mode';
 
-  export let controller: AppController;
-  export let modal_state: ScheduleSelectorModalSnapshot;
+  let {
+    controller,
+    modal_state,
+  }: {
+    controller: AppController;
+    modal_state: ScheduleSelectorModalSnapshot;
+  } = $props();
 
-  $: selector = modal_state.selector;
-  $: train_id = modal_state.train_id;
+  const selector = $derived(modal_state.selector);
+  const train_id = $derived(modal_state.train_id);
 </script>
 
 <div class="modal-overlay" role="presentation">
@@ -23,10 +28,9 @@
         {#each selector.entries as entry (entry.index)}
           <button
             type="button"
-            class="schedule-selector-item"
-            class:selected={entry.selected}
+            class={{ 'schedule-selector-item': true, selected: entry.selected }}
             style="background-color: {rgb(entry.color_rgb)}; color: black;"
-            on:click={() =>
+            onclick={() =>
               controller.simulation_select_schedule_timetable(
                 train_id,
                 entry.index,
@@ -46,9 +50,8 @@
           {#each selector.start_times as start_time (start_time.minutes)}
             <button
               type="button"
-              class="schedule-selector-item start-time-item"
-              class:selected={start_time.selected}
-              on:click={() =>
+              class={{ 'schedule-selector-item': true, 'start-time-item': true, selected: start_time.selected }}
+              onclick={() =>
                 controller.simulation_select_schedule_start_time(
                   train_id,
                   start_time.minutes,
@@ -65,13 +68,13 @@
       <button
         type="button"
         disabled={!selector.can_confirm}
-        on:click={() => controller.simulation_confirm_schedule(train_id)}
+        onclick={() => controller.simulation_confirm_schedule(train_id)}
       >
         Confirm Selection
       </button>
       <button
         type="button"
-        on:click={() => controller.simulation_cancel_schedule_selector(train_id)}
+        onclick={() => controller.simulation_cancel_schedule_selector(train_id)}
       >
         Cancel
       </button>

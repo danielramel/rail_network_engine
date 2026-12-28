@@ -3,11 +3,11 @@
   import AppSession from './AppSession.svelte';
   import type { RailwaySystem } from './core/models/railway/railway_system';
 
-  let view: 'home' | 'app' = 'home';
-  let session_key = 0;
-  let initial_railway: RailwaySystem | null = null;
-  let filepath: string | null = null;
-  let home_alert: string | null = null;
+  let view = $state<'home' | 'app'>('home');
+  let session_key = $state(0);
+  let initial_railway = $state.raw<RailwaySystem | null>(null);
+  let filepath = $state<string | null>(null);
+  let home_alert = $state<string | null>(null);
 
   function start_session(
     railway: RailwaySystem,
