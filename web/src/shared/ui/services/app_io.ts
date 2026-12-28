@@ -1,4 +1,5 @@
 import type { RailwaySystem } from '../../../core/models/railway/railway_system';
+import { resolve_asset_url } from '../../../lib/base_url';
 import type { ModalService } from './modal_service';
 
 export interface MapManifestEntry {
@@ -34,7 +35,7 @@ function is_map_manifest_entry(value: unknown): value is MapManifestEntry {
 
 export async function fetch_map_manifest(
   fetch_impl: FetchLike = default_fetch,
-  manifest_url = '/maps/index.json',
+  manifest_url = resolve_asset_url('/maps/index.json'),
 ): Promise<MapManifestEntry[]> {
   const response = await fetch_impl(manifest_url);
   if (!response.ok) {
@@ -49,7 +50,7 @@ export async function fetch_map_manifest(
   return data.map((entry) => ({
     name: entry.name,
     title: entry.title,
-    url: entry.url,
+    url: resolve_asset_url(entry.url),
   }));
 }
 

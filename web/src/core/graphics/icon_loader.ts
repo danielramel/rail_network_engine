@@ -1,3 +1,5 @@
+import { resolve_asset_url } from '../../lib/base_url';
+
 export interface IconAsset {
   readonly path: string;
   readonly url: string;
@@ -13,7 +15,7 @@ export interface IconLoaderOptions {
   create_canvas?: (width: number, height: number) => HTMLCanvasElement | OffscreenCanvas | null;
 }
 
-export const ICON_BASE_URL = '/icons/';
+export const ICON_BASE_URL = resolve_asset_url('/icons/');
 
 /**
  * Convert Python asset paths such as "src/assets/icons/construction/rail.png"
@@ -21,21 +23,21 @@ export const ICON_BASE_URL = '/icons/';
  */
 export function icon_url(path: string): string {
   const normalized = path.replace(/\\/g, '/');
-  if (normalized.startsWith(ICON_BASE_URL)) {
-    return normalized;
-  }
   const marker = 'src/assets/icons/';
   const index = normalized.indexOf(marker);
+  let resolved: string;
   if (index >= 0) {
-    return ICON_BASE_URL + normalized.slice(index + marker.length);
+    resolved = '/icons/' + normalized.slice(index + marker.length);
+  } else if (normalized.startsWith('/icons/')) {
+    resolved = normalized;
+  } else if (normalized.startsWith('icons/')) {
+    resolved = '/' + normalized;
+  } else if (normalized.startsWith('/')) {
+    resolved = normalized;
+  } else {
+    resolved = '/icons/' + normalized;
   }
-  if (normalized.startsWith('icons/')) {
-    return '/' + normalized;
-  }
-  if (normalized.startsWith('/')) {
-    return normalized;
-  }
-  return ICON_BASE_URL + normalized;
+  return resolve_asset_url(resolved);
 }
 
 function default_create_image(url: string): HTMLImageElement | null {

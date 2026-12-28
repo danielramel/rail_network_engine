@@ -66,9 +66,18 @@ static: map files are not bundled into the JS chunk; `dist/maps/index.json` is
 fetched first and only the selected map is fetched from `/maps/<name>`, while
 icons are loaded from `/icons/...`.
 
-Because the app uses root-absolute `/maps/...` and `/icons/...` URLs, serve the
-build from the site root (for example `https://example.com/`). For a subpath
-deployment, update the Vite `base` plus the asset/manifest URLs accordingly.
+Production builds use the Vite `base` `/timetable_simulator/` so the app works
+as a GitHub Pages project site at
+`https://danielramel.github.io/timetable_simulator/`. Asset and manifest URLs
+are resolved against `import.meta.env.BASE_URL` at runtime, so they follow the
+configured base. Dev and test runs keep the root base (`/`). If the repository
+is renamed, a custom domain is used, or the site is hosted at the root, update
+`base` in `web/vite.config.ts`.
+
+The GitHub Actions workflow `.github/workflows/deploy.yml` tests, type-checks
+and builds `web/` on every push to `main`, then publishes `web/dist/` to GitHub
+Pages. In the repository settings, set **Pages → Build and deployment → Source**
+to **GitHub Actions**.
 
 ## Known legacy map
 
@@ -112,7 +121,9 @@ Before a release, verify these interactive flows in a browser:
 
 ## Known limitations
 
-- Map icons and maps are served from origin-root absolute paths (`/maps`, `/icons`).
+- Map icons and maps are served from public asset paths resolved against the
+  Vite base (`/maps`, `/icons` by default in dev; `/timetable_simulator/maps`,
+  `/timetable_simulator/icons` in production builds).
 - `maps/Krakow.json` remains unsupported legacy data.
 - Timetable editing is implemented with DOM/Svelte dialogs; screenshot/pixel
   comparison against the desktop UI is not part of the automated suite.
